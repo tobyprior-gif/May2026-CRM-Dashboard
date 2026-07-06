@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRM Engagement &amp; Attribution — v6 Prototype</title>
+<title>CRM Engagement &amp; Attribution — v8 Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -308,7 +308,6 @@
   .editorial article .kicker.steady { color: var(--acc-sage); }
   .editorial article .kicker.info { color: var(--acc-blue); }
   .editorial article .kicker.struct { color: var(--acc-violet); }
-  .editorial article .kicker.warn { color: var(--acc-burnt); }
   .editorial .section-divider {
     margin: 48px 0 28px;
     padding-bottom: 12px;
@@ -410,10 +409,10 @@
 <body>
 
 <header class="topbar">
-  <h1>CRM Engagement &amp; Attribution<span class="em"> · </span><span class="em">prototype v6</span></h1>
+  <h1>CRM Engagement &amp; Attribution<span class="em"> · </span><span class="em">prototype v8</span></h1>
   <div class="meta">
     <div class="live">Source: MKTG CRM Engagement Dashboard</div>
-    <div>Jan – May 2026 · As of 28 May</div>
+    <div>Jan – Jun 2026 · Jun closed month</div>
   </div>
 </header>
 
@@ -430,7 +429,8 @@
   <button class="month-chip" data-month="feb">Feb</button>
   <button class="month-chip" data-month="mar">Mar</button>
   <button class="month-chip" data-month="apr">Apr</button>
-  <button class="month-chip active" data-month="may">May</button>
+  <button class="month-chip" data-month="may">May</button>
+  <button class="month-chip active" data-month="jun">Jun</button>
 </div>
 
 <!-- ────────────────────────────────────────────────── -->
@@ -517,7 +517,7 @@
 
   <div class="section">
     <h2>Activity by Lifecycle</h2>
-    <div class="subtitle">Send volume composition across the five-month window, broken down by lifecycle. Always cross-month; not affected by the month filter above.</div>
+    <div class="subtitle">Send volume composition across the six-month window, broken down by lifecycle. Always cross-month; not affected by the month filter above.</div>
     <div class="card">
       <div class="chart-wrap tall"><canvas id="chartLifecycleActivity"></canvas></div>
     </div>
@@ -559,7 +559,7 @@
   <div class="footnote">
     <h4>Communications tab — classification &amp; methodology notes</h4>
     <p><strong>Automations vs Solus.</strong> Classification is currently inferred from `comm_category` and naming convention. Once the underlying Superset dataset exposes a `comm_type` field cleanly, this filter becomes authoritative rather than inferred.</p>
-    <p><strong>Lifecycle.</strong> Maps `comm_category` to lifecycle codes per canonical Braze taxonomy: Activation (AC), Pre-activation (PR), Retention (RT), Growth / cross-sell (GR), Abandonment (AB), Solus (all Marketing-* categories). Service / Retool / Transactional categories are excluded from CRM attribution per the methodology document.</p>
+    <p><strong>Lifecycle.</strong> Maps `comm_category` to lifecycle codes per canonical Braze taxonomy: Activation (AC), Pre-activation (PR — new users targeted to open and fund their first product), Retention (RT), Growth (GR), Abandonment (AB), Solus (all Marketing-* categories). Some PR-tagged communications are research surveys rather than funnel comms, producing inflated conversion rates on small, intent-rich audiences — a read-with-care caveat, not a labelling error. Service/Retool/Transactional categories are excluded from CRM attribution per the methodology document.</p>
     <p><strong>Total dep %.</strong> Sum of per-product 7-day deposit rates for the communication. Rates are per-communication and don't compound; this column is comparable between rows. "Weighted impact" used for top-5 ranking is sends × total dep %, kept internal because the resulting count is not a unique conversion figure.</p>
   </div>
 </main>
@@ -604,7 +604,7 @@
 
   <div class="footnote">
     <h4>Lifecycle &amp; Product tab — caveats</h4>
-    <p>Lifecycle allocation comes from `comm_category`. The canonical Braze taxonomy uses lifecycle codes anchored on communication name prefix (AC-/PR-/RT-/GR-/AB-/MK-). PR is the Pre-activation lifecycle and covers both genuine pre-activation flows (PR-Onboarding, PR-SSISA_v2) and research surveys (PR-ALL-*-survey_*). The survey audiences are small, intent-rich, and self-selected and produce 10%+ conversion rates that aren't representative of pre-activation funnel performance — see Findings · M4.</p>
+    <p>Lifecycle allocation comes from `comm_category`. The canonical Braze taxonomy uses lifecycle codes anchored on communication name prefix (AC-/PR-/RT-/GR-/AB-/MK-). PR correctly denotes Pre-activation — new users targeted to open and fund their first product. A subset of PR-tagged communications are research surveys with small, intent-rich, self-selected audiences, which is why they show unusually high conversion rates (15–23% on some) — a read-with-care caveat on those specific comms, not a fault in the PR label itself.</p>
     <p>Deposit rates are weighted averages and are inherently per-communication — they don't compound across communications. The same user converting after opening two communications contributes to two rates independently, but each rate remains a clean within-communication measure.</p>
     <p>Primary product target inferred from category for marketing communications (e.g. Marketing-PSA → PSA) and from communication name for automations (AC-CISA → CISA). Communications spanning multiple products (Marketing-Multi, Marketing-All, RT-Payday_Reminder, etc.) bucket into "Multi/All." Note: SISA is the canonical product code for Smart Cash ISA; the Superset export uses "smISA" as the column header, but both refer to the same product.</p>
   </div>
@@ -616,7 +616,7 @@
 <main class="panel" id="panel-findings">
   <div class="editorial">
     <p class="lede">
-      Five months of conversion data — January through May 2026 — framed against the business line structure of the weekly delivery reporting. The dashboard's performance picture lands differently for each line: Cash carries most of CRM's volume contribution; Investments shows clean activation flows; PSA New User Activation is currently being rebuilt.
+      Six months of conversion data — January through June 2026 (June a closed month) — framed against the business line structure of the weekly delivery reporting. The dashboard's performance picture lands differently for each line: Cash sees most of CRM's volume contribution; Investments shows clean activation flows; Smart Cash ISA cross-sell activity ramped up materially in June. Methodology and cross-cutting findings sit below. <span class="em">All are recoverable.</span>
     </p>
 
     <div class="section-divider">
@@ -625,8 +625,24 @@
     </div>
 
     <div class="bl-note">
-      <strong>Cash</strong> — balance build and retention on rate-led Cash products (CIA, CISA, EAS, PSA, SISA). The largest single block of CRM volume contribution sits here, and the rate-led nature of the business line means CRM activity — boost expiries, balance build, prize draws — couples directly to deposit and retention outcomes.
+      <strong>Cash</strong> — balance build and retention on rate-led Cash products (CIA, CISA, EAS, PSA, SISA). The largest single block of CRM volume contribution sits here, and the rate-led nature of the business line means CRM activity — boost expiries, payday reminders, balance build, prize draws — couples directly to deposit and retention outcomes.
     </div>
+
+    <article>
+      <div class="kicker info">Cash · Methodology correction</div>
+      <h3>Payday Reminder is running — but the April export was snapshotted before it fired</h3>
+      <p>Rename from <strong>RT-Payday_Reminder</strong> to <strong>MK-MULTI-DD-MM-YYYY-Payday_[Month]</strong> seen in March 2026 has held: April's canvas fired on the last working day of the month as <strong>MK-MULTI-30-04-2026-Payday_April</strong>. It does not appear in the April Superset export because the export's latest <span class="em">last_sent_at</span> is 28/04/2026 — the snapshot pre-dates the send (and its conversion window). Re-pull the April export with a window that captures 30/04 onwards and the canvas should populate.</p>
+      <p>The canvas was then deliberately paused from April/May 2026 onward, replaced by Spring Draw comms and reduced calendar availability — its absence from the closed May and June exports is expected and not a contribution issue.</p>
+      <div class="data-strip">
+        <div class="cell"><div class="lbl">Jan canvas</div><div class="val">RT-Payday_Reminder_January</div></div>
+        <div class="cell"><div class="lbl">Feb canvas</div><div class="val">RT-Payday_Reminder_February</div></div>
+        <div class="cell"><div class="lbl">Mar canvas</div><div class="val">MK-MULTI-26-03-2026-Payday_Reminder</div></div>
+        <div class="cell"><div class="lbl">Apr–Jun</div><div class="val good">Paused — Spring Draw prioritised instead</div></div>
+      </div>
+      <div class="pullquote">
+        The methodology lesson generalises. A canvas missing from a monthly export isn't evidence the canvas didn't run — always reconcile the export's latest <span class="em">last_sent_at</span> against the canvas's expected send date before reading absence as inaction. Last-working-day and other month-end cadences are the most exposed.
+      </div>
+    </article>
 
     <article>
       <div class="kicker steady">Cash · Product</div>
@@ -634,13 +650,27 @@
       <p>The SISA column first appeared with non-zero values in March (a handful of communications showing 0.1–0.8% — almost certainly pre-launch instrumentation or pilot sends). The actual launch ran April 8, 2026 via <strong>MK-SISA-08-04-2026-Smart_Cash_ISA_Launch</strong> (43.6k) and its resend at scale (445k).</p>
       <div class="data-strip">
         <div class="cell"><div class="lbl">SISA welcome — April</div><div class="val good">17.8% deposit</div></div>
-        <div class="cell"><div class="lbl">SISA welcome — May</div><div class="val good">11.0% deposit</div></div>
+        <div class="cell"><div class="lbl">SISA welcome — May</div><div class="val good">16.8% deposit</div></div>
         <div class="cell"><div class="lbl">PR survey — drop-off (Apr)</div><div class="val good">3.7% SISA deposit</div></div>
         <div class="cell"><div class="lbl">Allowance reset push</div><div class="val">4.1% app-open</div></div>
         <div class="cell"><div class="lbl">Internal transfer nudge</div><div class="val">3.4% SISA</div></div>
       </div>
-      <p>The Welcome canvas (`MK-SISA-07-04-2026-Smart_Cash_ISA_Welcome`) is the strongest single performer in the entire dataset on product-specific conversion. 17.8% deposit rate in April; 11.0% in May. Even allowing for softer May volumes, this canvas is converting at multiples of any other communication.</p>
+      <p>The Welcome canvas (`MK-SISA-07-04-2026-Smart_Cash_ISA_Welcome`) remained a strong performer through the spring — 17.8% deposit rate in April, 16.8% in May — before June's Nimex in-app journey (see below) overtook it by a wide margin.</p>
       <p>The March SISA numbers should be flagged as pre-launch and excluded from MoM trending. <strong>Naming note:</strong> the canonical product code is SISA; the Superset export labels this product "smISA" — same product, two labels.</p>
+    </article>
+
+    <article>
+      <div class="kicker steady">Cash · Product</div>
+      <h3>June's "Nimex" comms suite drove Smart Cash ISA's strongest month yet</h3>
+      <p>June introduced a five-comm Nimex suite around Smart Cash ISA — a service email, an in-app journey (two revisions), a nudge, a post-launch cross-sell, and a 5k promo launch — the largest single send of the month at 400.1k (MK-SISA-10-06-2026-Nimex_service_email).</p>
+      <div class="data-strip">
+        <div class="cell"><div class="lbl">Nimex service email</div><div class="val good">7.8% SISA deposit</div></div>
+        <div class="cell"><div class="lbl">Nimex in-app journey v2</div><div class="val good">49.2% SISA deposit</div></div>
+        <div class="cell"><div class="lbl">Nimex in-app journey v3</div><div class="val good">37.5% SISA deposit</div></div>
+        <div class="cell"><div class="lbl">5k promo launch</div><div class="val good">9.0% SISA deposit</div></div>
+        <div class="cell"><div class="lbl">Post-Nimex cross-sell</div><div class="val">1.5% SISA deposit</div></div>
+      </div>
+      <p>The in-app journey variants convert at multiples of every other SISA comm in the dataset, including April's previous best performer (the Welcome canvas, 16.5% in April). The gap between the in-app journey (37–49%) and the broadcast service email (7.8%) on the same underlying product is the largest channel spread seen in this dataset — worth a closer look at what the in-app format is doing differently before generalising the approach elsewhere.</p>
     </article>
 
     <div class="bl-note">
@@ -650,7 +680,7 @@
     <article>
       <div class="kicker steady">Investments · Activation</div>
       <h3>Investment activation flows are converting steadily</h3>
-      <p>AC-SSISA_v3 and AC-GIA — the two main Invest activation canvases — show stable performance across the five-month window. Deposit rates into the relevant Invest product:</p>
+      <p>AC-SSISA_v3 and AC-GIA — the two main Invest activation canvases — show stable performance across the six-month window. Deposit rates into the relevant Invest product:</p>
       <div class="data-strip">
         <div class="cell"><div class="lbl">AC-SSISA_v3 — S&amp;S ISA</div><div class="val good">5.6–9.3% range</div></div>
         <div class="cell"><div class="lbl">AC-GIA — GIA</div><div class="val good">2.9–7.6% range</div></div>
@@ -662,41 +692,26 @@
       <p><strong>Cross-sell caveat:</strong> the 7-day post-open window in this dashboard is calibrated for cash-deposit decisions. Investing decisions involve more deliberation; users who open a Cash → Invest cross-sell email and decide to open an S&amp;S ISA three weeks later won't show up in this attribution view. The dashboard likely understates the Investments BL's cross-sell impact.</p>
     </article>
 
-    <article>
-      <div class="kicker info">Investments · Capacity context</div>
-      <h3>The recent CRM capacity squeeze on Investments is now resolved</h3>
-      <p>Through the latter half of May the Investments line was running with no dedicated CRM resource, and tactical cover was meeting the immediate work — 0% Free Trial QA, Cash rate-change comms and the Pensions launch all landed in the same window, which compressed available bandwidth. Two new CRM starters have since joined the team, so that capacity squeeze has now passed.</p>
-      <p>The visible signal in the data is benign. AC-SSISA_v3 and AC-GIA continue to convert in their established ranges in May; the new 0% Free Trial canvas appears cleanly. The next monthly cycle should see Investments-side automations expand as the new resource bedrock lets the always-on promo and x-sell work pick up.</p>
-    </article>
-
-    <article>
-      <div class="kicker info">Investments · Campaign visibility</div>
-      <h3>The 0% Free Trial launched 20 May — visible in May data as MK-INVS-20-05-2026-0%_Fees_Promotion</h3>
-      <p>The free trial tool launched its first cohort (1,228 users) on 20 May. The corresponding CRM canvas <strong>MK-INVS-20-05-2026-0%_Fees_Promotion</strong> appears in the May export with 2,806 sends (audience larger than the funded cohort — covers nudge / follow-up touchpoints). 9.8% app-open rate, 2.3% CISA deposit, 1.3% CIA deposit — modest direct deposit signal, but the campaign mechanic is "open the Invest account to claim the trial," not "deposit immediately," so this dashboard's 7-day post-open deposit window will systematically understate it. Recommended read: pair this dashboard's view with the standalone free-trial analysis the Investments team is running.</p>
-    </article>
-
     <div class="bl-note">
-      <strong>Growth</strong> — activating new customers. The CRM home for Growth is AC- (Activation, post-signup), with cross-sell support from GR- and broader Marketing solus campaigns running through MK-MULTI / MK-ALL.
+      <strong>Growth</strong> — activating new customers and cross-selling existing ones. The CRM home for Growth is AC- (Activation, post-signup) and GR- (Growth / cross-sell).
     </div>
 
     <article>
-      <div class="kicker warn">Growth · PSA activation</div>
-      <h3>PSA New User Activation CRM workstream is being rebuilt</h3>
-      <p>The PSA New User Activation CRM programme is currently running through phases. <strong>Phase 2 (Fix and fill — patch structural gaps; get brand and product messaging to users from D0)</strong> is logged as Behind, originally due 18 May, now extending into early June. Phase 3 (PSA survey &amp; user interviews) is in progress; Phase 4 (PSA Activation Refresh) and Phase 5 (PSA Draw lifecycle) are upcoming.</p>
-      <p>The strategic intent is explicit in the BL Delivery report: <span class="em">"PSA CRM — Patch structural gaps in onboarding journeys; get brand and product messaging to users from D0"</span> and <span class="em">"PSA New user activation — Test new flows to drive new users to open and fund a PSA; run xSell/BB experiments simultaneously"</span>. Growth's headline KR — New AuA — is sitting at £105.6M against an EOM target of £310M, materially behind. PSA AuA specifically: <span class="em">"Small changes in PSA AUA — deposits predominantly still being countered by withdrawals. £127M"</span>.</p>
-      <p>In this dashboard's per-comm view, PSA activity is dominated by the SpringDraw weekly Solus cadence (MK-MULTI-*-SpringDraw_Week*), which generates volume but per-recipient deposit rates that fall as the audience expands week-on-week. The structural PSA onboarding gap — what Phase 2 is meant to close — isn't visible here yet because the canvases haven't been built. When Phase 2 ships, new automations should appear in the next monthly export.</p>
+      <div class="kicker steady">Growth · Activation</div>
+      <h3>Post-signup activation performs steadily; cross-sell (GR-) is the smaller, more variable lever</h3>
+      <p>AC- (post-signup activation) is visible and performs steadily across the six-month window — AC-CIA-New at 4.5–12.7% CIA deposit, AC-CISA-New at 5.6–9.3% CISA. The GR- cross-sell canvases (Maxed_Out_ISA_Allowance, Investments_Beginners/Intermediate/Experienced) run at lower volume and lower, more variable conversion — typically 0.5–2.8% into the relevant Invest product — consistent with cross-sell being a harder ask than first-product activation.</p>
     </article>
 
     <div class="bl-note">
-      <strong>Pension</strong> — SIPP. Per the canonical naming sheet, SIPP-specific CRM activity is predominantly Transactional (TR-) — beneficiary nudges, tax relief status, account opened confirmations. These categories are excluded from CRM attribution per the methodology document. The Pension BL went live to customers on 11 May (60 active users, £11.3k AuA at the time of the latest BL report) — but lifecycle marketing comms are still being built, so no marketing-attributable Pension activity surfaces in this dashboard yet.
+      <strong>Pension</strong> — SIPP. Per the canonical naming sheet, SIPP-specific CRM activity is predominantly Transactional (TR-) — beneficiary nudges, tax relief status, account opened confirmations. These categories are excluded from CRM attribution per the methodology document. No marketing-attributable Pension activity surfaces in this dashboard.
     </div>
 
     <div class="bl-note">
-      <strong>Wealth ME</strong> — Wealth Agent and Targeted Support tooling. Beta launch is gated on compliance sign-off and bug fixes. CRM build for the Mini-Quiz (Wealth Beta sign-up driver) is in progress. No Wealth Beta marketing comms surface in the dashboard yet — they'll appear when the Mini-Quiz CRM is live and the beta launch unblocks.
+      <strong>Wealth ME</strong> — getting the Wealth Planner tooling functional; no CRM campaigns yet per current team direction. The only tangentially related communication in the dataset is <strong>PR-ALL-07-03-2026-Wealth_Plan_Survey</strong> (5.2k sends, 16.9% app-open rate) — a research survey rather than tooling activation. Wealth Planner activation flows would appear here once the product is in market.
     </div>
 
     <div class="bl-note">
-      <strong>Scale Safe</strong> — operational guardrail projects. Most CRM activity sits in Service (SV), Transactional (TR), and Incident (INC) categories which are out of scope for this dashboard. One CRM-owned item worth noting: the in-app KYC service messaging cards are currently in build, with end-to-end testing kicking off ahead of the 30 June launch target. Marketing email components are coming in alongside the broader Scale Safe workstream.
+      <strong>Scale Safe</strong> — operational guardrail projects. The CRM dimension manifests in Service (SV), Transactional (TR), and Incident (INC) categories — all explicitly excluded from CRM marketing attribution per the methodology document. No findings visible in this dashboard.
     </div>
 
     <div class="section-divider">
@@ -707,13 +722,15 @@
     <article>
       <div class="kicker">Methodology · M1</div>
       <h3>The "-93% CVR collapse" narrative isn't visible in the dashboard's deposit rate</h3>
-      <p>The CRM Attribution Methodology document attributes a <strong>-93% CVR drop to the February 2026 Payday Reminder restructure</strong>. The deposit rate shown in this dashboard tells a different story for January–March (the months the canvas was active):</p>
+      <p>The CRM Attribution Methodology document attributes a <strong>-93% CVR drop to the February 2026 Payday Reminder restructure</strong>. The deposit rate shown in this dashboard (whatever its precise denominator — see M2) tells a different story:</p>
       <div class="data-strip">
         <div class="cell"><div class="lbl">Jan</div><div class="val">1.6% CIA dep</div></div>
         <div class="cell"><div class="lbl">Feb</div><div class="val good">2.3% CIA dep</div></div>
         <div class="cell"><div class="lbl">Mar</div><div class="val good">2.3% CIA dep</div></div>
+        <div class="cell"><div class="lbl">Apr</div><div class="val">fired 30/04 — not in export</div></div>
+        <div class="cell"><div class="lbl">May</div><div class="val">fires 29/05</div></div>
       </div>
-      <p>The -93% claim must measure something different — most likely canvas-entry CVR using the canvas's primary conversion event. Two different denominators, two different stories. The dashboard's denominator (per M2/M6) is closer to "did the message actually drive the action" than to Braze's native canvas CVR, but isn't directly comparable to it. Until the export denominator is confirmed (per M6), this dashboard cannot reconcile either way.</p>
+      <p>The -93% claim must measure something different — most likely canvas-entry CVR using the canvas's primary conversion event. Two different denominators, two different stories. The dashboard's denominator (per M2) is closer to "did the message actually drive the action" than to Braze's native canvas CVR, but isn't directly comparable to it.</p>
     </article>
 
     <article>
@@ -736,21 +753,32 @@
 
     <article>
       <div class="kicker">Methodology · M4</div>
-      <h3>The PR (Pre-activation) bucket contains a mix of activation flows and research surveys — read with care</h3>
-      <p>The Superset export categorises PR-prefixed communications as "Pre-activation", which is correct per the canonical Braze taxonomy: PR is the lifecycle code for activity targeting new users to open and fund their first product. The bucket contains genuine pre-activation automations — PR-Onboarding, PR-SSISA_v2, PR-GIA_v2 — which behave like funnel comms with conversion rates in the low-single-digits.</p>
-      <p>But the same bucket also contains research-survey comms (the PR-ALL-*-survey_* family), which produce conversion rates an order of magnitude higher because the audiences are small, intent-rich, and self-selected. Concrete examples from the May data:</p>
+      <h3>"Pre-activation" (PR) is the correct label — but some PR-tagged comms are surveys, and their rates need a read-with-care flag</h3>
+      <p>PR correctly denotes Pre-activation in this dashboard's taxonomy. Within that category, however, a subset of PR-prefixed communications are research surveys rather than funnel comms. Concrete examples:</p>
       <div class="data-strip">
-        <div class="cell"><div class="lbl">investments_survey_ongoing<br>PR-ALL</div><div class="val good">14.5% S&amp;S ISA</div></div>
-        <div class="cell"><div class="lbl">PR-SSISA_v2<br>activation</div><div class="val">9.6% S&amp;S ISA</div></div>
-        <div class="cell"><div class="lbl">CUR_survey<br>PR-ALL</div><div class="val good">10.6% CIA</div></div>
-        <div class="cell"><div class="lbl">PR-Onboarding<br>activation</div><div class="val">0.2% CIA</div></div>
-        <div class="cell"><div class="lbl">WealthScore_Feedback<br>PR-ALL</div><div class="val good">9.9% CIA</div></div>
+        <div class="cell"><div class="lbl">investments_survey<br>PR-ALL</div><div class="val good">14.5% S&amp;S ISA</div></div>
+        <div class="cell"><div class="lbl">onboarding_drop_off<br>PR-SISA</div><div class="val good">23.7% CISA</div></div>
+        <div class="cell"><div class="lbl">transfer_out_survey<br>PR-MULTI</div><div class="val">0.9% CIA</div></div>
+        <div class="cell"><div class="lbl">Wealth_Plan_Survey<br>PR-ALL</div><div class="val good">9.5% CIA</div></div>
+        <div class="cell"><div class="lbl">Typical audience</div><div class="val">2–17k sends</div></div>
       </div>
-      <p>The pattern is consistent: surveys (PR-ALL-*-survey_*) at 10%+ rates, genuine pre-activation flows at 0.2–10%. Aggregating these together overstates portfolio-level PR performance. This dashboard now excludes PR from lifecycle-rate trend charts on the Lifecycle &amp; Product tab to avoid that distortion, while keeping PR sends visible in the Activity composition view. Production reporting should mark survey comms separately within PR rather than collapse them into the same bucket.</p>
+      <p>The high conversion rates aren't evidence that the pre-activation funnel is unusually effective. They're evidence that survey audiences are small, intent-rich, and self-selected. Reading these specific comms' rates as representative funnel performance would overstate PR's typical conversion. The fix is annotation, not relabelling: flag survey-type PR comms individually so production doesn't blend survey performance into funnel performance.</p>
+    </article>
+
+    <article>
+      <div class="kicker steady">Methodology · M4a</div>
+      <h3>June PR activity: two live product research threads</h3>
+      <p>June introduced two new PR survey threads — <strong>PR-SIPP-09-06-2026-Silent_Launch_Survey</strong> (55.1k sends) and the <strong>PR-Wealth-*</strong> series (Beta Invitation, Reminder, Advice Research — 10.1k / 670 / 174 sends respectively) — both consistent with the read-with-care pattern above: research instruments, not funnel comms, and excluded from the Pre-activation deposit-rate trend for that reason.</p>
     </article>
 
     <article>
       <div class="kicker struct">Methodology · M5</div>
+      <h3>June set: dedup and CRM-category filtering account for the row-count jump</h3>
+      <p>The June and May Superset exports contain far more raw rows (242 and 229 respectively) than Jan–Apr (77–82) because the export now also carries Service, Transactional, Retool and Fincrime rows, plus repeated snapshot rows for the same canvas at different <span class="em">last_sent_at</span> timestamps. This dashboard dedupes by keeping the max Send count per <span class="em">comm_name</span>, then restricts to CRM-attributable categories (Activation, Pre-activation, Retention, Growth, Abandonment, Marketing-*) with a 20-send floor to exclude test/stray sends. June resolves to 59 CRM communications and 1.26M CRM sends on this basis.</p>
+    </article>
+
+    <article>
+      <div class="kicker struct">Methodology · M6</div>
       <h3>Late-month sends were leaking into the following month's view — now bucketed by send date</h3>
       <p>The Superset export includes any canvas whose 7-day conversion window touches the queried month, not just canvases that actually sent in that month. Concrete example: <strong>MK-MULTI-29-04-2026-SpringDraw_Week5</strong>, sent once on 30 April with 36.2k recipients, appeared in both the April export (36.2k sends, 12.4% CIA dep) and the May export (36.2k sends, 12.3% CIA dep) — same send, reported twice. <strong>MK-MULTI-22-04-2026-SpringDraw_Week4</strong> showed the same pattern with different cardinality, surfacing 3.29k engagement-bearing users in May for a comm sent only on 24 April.</p>
       <p>This dashboard now buckets each communication into the month its <span class="em">first_sent_at</span> falls in, regardless of which Superset export window it surfaces in. The two April comms above are excluded from the May view in this version. The rule generalises: any late-month send (Payday Reminders, month-end Marketing campaigns) is exposed to this leakage, and the bucketing rule eliminates the cross-month double-count.</p>
@@ -766,16 +794,17 @@
 
     <article>
       <div class="kicker info">Cross-cutting · Activity</div>
-      <h3>RT-Reactivation_V2 has grown 8× in four months</h3>
+      <h3>RT-Reactivation_V2 volume has been volatile, not steadily growing</h3>
       <p>Send volume on the reactivation automation:</p>
       <div class="data-strip">
         <div class="cell"><div class="lbl">Jan</div><div class="val">4.48k</div></div>
         <div class="cell"><div class="lbl">Feb</div><div class="val">3.98k</div></div>
-        <div class="cell"><div class="lbl">Mar</div><div class="val">13.4k</div></div>
+        <div class="cell"><div class="lbl">Mar</div><div class="val">13.0k</div></div>
         <div class="cell"><div class="lbl">Apr</div><div class="val">36.8k</div></div>
         <div class="cell"><div class="lbl">May</div><div class="val">22.0k</div></div>
+        <div class="cell"><div class="lbl">Jun</div><div class="val">37.6k</div></div>
       </div>
-      <p>Either deliberate audience expansion (a campaign decision) or eligibility broadened (an ops change). Deposit conversion has stayed muted — 0.4% CIA deposit in April, 0.4% in May — so the volume isn't translating into proportionate conversion. AB-Onboarding_Product_Abandonment shows a similar pattern: 66 → 288 → 642 → 6.83k → 556. Both warrant context from the CRM team before the dashboard codes them as "growing communications."</p>
+      <p>Volume peaked in April, eased in May, then returned to April's level in June — either deliberate audience expansion (a campaign decision) or eligibility broadened (an ops change). Deposit conversion has stayed muted throughout: 0.38% CIA deposit in April, 0.58% in May, 0.33% in June. The volume isn't translating into proportionate conversion. AB-Onboarding_Product_Abandonment shows a similar volatile pattern: 66 → 288 → 607 → 6.83k → 1.18k → 6.34k. Both warrant context from the CRM team before the dashboard codes them as "growing communications."</p>
     </article>
 
     <article>
@@ -836,218 +865,399 @@ const DATA = {
     label: 'January 2026',
     days: 31, elapsed: 31, partial: false,
     comms: [
-      { n: 'MK-PSA-16-1-2026-PSA500_Q1_Week3_Winner_Video', c: 'Marketing - PSA', s: 521000, app: 15.6, dep: { ssisa: 0.8, psa: 1.6, gia: 0.3, eas: 0.5, cisa: 2.1, cia: 2.8 } },
-      { n: 'MK-MULTI-14-1-2026-Savings_challenges_2026', c: 'Marketing - Multi', s: 434000, app: 3.7, dep: { ssisa: 0.3, psa: 0.5, gia: 0.1, eas: 0.2, cisa: 0.7, cia: 1.0 } },
-      { n: 'MK-MULTI-24-01-2026-3_Problems_Solved_CASH', c: 'Marketing - Multi', s: 400000, app: 4.7, dep: { ssisa: 0.5, psa: 0.7, gia: 0.2, eas: 0.4, cisa: 1.4, cia: 1.9 } },
-      { n: 'MK-ALL-1-1-2026-2026_New_Year_New_You', c: 'Marketing - All', s: 386000, app: 11.1, dep: { ssisa: 0.9, psa: 1.6, gia: 0.4, eas: 0.6, cisa: 2.2, cia: 3.3 } },
-      { n: 'MK-INVS-06-01-2026-0%_Fees_Last_Chance', c: 'Marketing - Investments', s: 384000, app: 11.6, dep: { ssisa: 0.1, psa: 1.0, gia: 0.1, eas: 0.4, cisa: 1.5, cia: 2.1 } },
-      { n: 'MK-PSA-1-1-2026-PSA500_Q1_Week1', c: 'Marketing - PSA', s: 364000, app: 24.5, dep: { ssisa: 1.0, psa: 1.9, gia: 0.4, eas: 0.7, cisa: 2.8, cia: 3.5 } },
-      { n: 'RT-Payday_Reminder_January_30012026', c: 'Retention', s: 257000, app: 5.5, dep: { ssisa: 0.3, psa: 0.7, gia: 0.1, eas: 0.3, cisa: 1.3, cia: 1.6 } },
-      { n: 'MK-PSA-09-01-2026-PSA500_Q1_Week2_Winner_Teaser', c: 'Marketing - PSA', s: 234000, app: 6.8, dep: { ssisa: 0.6, psa: 1.4, gia: 0.2, eas: 0.4, cisa: 1.2, cia: 2.2 } },
-      { n: 'MK-PSA-5-1-2026-Final_entries_December', c: 'Marketing - PSA', s: 96400, app: 40.1, dep: { ssisa: 2.5, psa: 9.1, gia: 1.1, eas: 1.5, cisa: 4.1, cia: 7.7 } },
-      { n: 'PR-ALL-23-01-2025-commercial_test_Pie_tax_2', c: 'Pre-activation', s: 70400, app: 7.3, dep: { ssisa: 0.2, psa: 0.4, gia: 0.1, eas: 0.6, cisa: 1.5, cia: 0.9 } },
-      { n: 'MK-CISA-20-1-2026-VRPs_Available', c: 'Marketing - CB ISA', s: 60100, app: 12.1, dep: { ssisa: 1.2, psa: 1.8, gia: 0.4, eas: 0.6, cisa: 5.2, cia: 3.9 } },
-      { n: 'MK-INVS-13-01-2026-News_W18', c: 'Marketing - Investments', s: 54600, app: 2.6, dep: { ssisa: 0.4, psa: 0.2, gia: 0.1, eas: 0.1, cisa: 0.2, cia: 0.3 } },
-      { n: 'RT-PSA_December_Winners_Announcement', c: 'Retention', s: 19300, app: 42.3, dep: { ssisa: 2.2, psa: 9.2, gia: 1.0, eas: 1.0, cisa: 2.4, cia: 5.1 } },
-      { n: 'MK-EAS-21-1-2026-Winback_3.45%_Loyalty_rate', c: 'Marketing - EAS', s: 11100, app: 9.4, dep: { ssisa: 0.3, psa: 0.6, gia: 0.3, eas: 1.7, cisa: 0.8, cia: 1.3 } },
-      { n: 'MK-EAS-22-1-2026-Winback_3.45%_Loyalty_rate_Push', c: 'Marketing - EAS', s: 8370, app: 3.9, dep: { ssisa: 0.1, psa: 0.1, gia: 0.0, eas: 0.4, cisa: 0.2, cia: 0.2 } },
-      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 6390, app: 27.2, dep: { ssisa: 8.9, psa: 3.8, gia: 0.7, eas: 0.9, cisa: 6.4, cia: 5.6 } },
-      { n: 'AB-Investing_V2', c: 'Abandonment', s: 5360, app: 32.5, dep: { ssisa: 4.9, psa: 3.4, gia: 1.4, eas: 1.3, cisa: 5.8, cia: 6.5 } },
-      { n: 'RT-Reactivation_V2', c: 'Retention', s: 4480, app: 5.7, dep: { ssisa: 0.5, psa: 1.1, gia: 0.2, eas: 0.4, cisa: 1.1, cia: 2.0 } },
-      { n: 'RT-EAS_Loyalty_offer_IAM', c: 'Retention', s: 2880, app: 78.9, dep: { ssisa: 1.5, psa: 2.6, gia: 0.8, eas: 8.0, cisa: 4.4, cia: 6.2 } },
-      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 2520, app: 18.2, dep: { ssisa: 3.3, psa: 3.5, gia: 1.3, eas: 1.8, cisa: 4.1, cia: 6.5 } },
-      { n: 'AC-CISA-Existing', c: 'Activation', s: 1440, app: 16.2, dep: { ssisa: 2.8, psa: 2.5, gia: 0.8, eas: 1.7, cisa: 2.9, cia: 4.0 } },
-      { n: 'AC-SSISA_v3', c: 'Activation', s: 1430, app: 30.5, dep: { ssisa: 6.1, psa: 2.7, gia: 1.1, eas: 1.3, cisa: 7.6, cia: 6.8 } },
-      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 1410, app: 21.9, dep: { ssisa: 1.1, psa: 1.6, gia: 0.7, eas: 1.1, cisa: 3.3, cia: 4.5 } },
-      { n: 'AC-EAS-Existing', c: 'Activation', s: 1390, app: 22.6, dep: { ssisa: 1.4, psa: 3.2, gia: 0.1, eas: 7.1, cisa: 3.9, cia: 4.5 } },
-      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 1360, app: 28.8, dep: { ssisa: 1.2, psa: 1.5, gia: 0.6, eas: 1.0, cisa: 1.5, cia: 4.0 } },
-      { n: 'MK-CISA-20-1-2026-VRPs_Available_Microsoft', c: 'Marketing - CB ISA', s: 1360, app: 12.8, dep: { ssisa: 0.8, psa: 1.9, gia: 0.4, eas: 0.4, cisa: 4.4, cia: 3.7 } },
-      { n: 'AC-CIA-Existing', c: 'Activation', s: 812, app: 12.6, dep: { ssisa: 1.0, psa: 2.0, gia: 0.9, eas: 1.1, cisa: 1.2, cia: 4.8 } },
-      { n: 'AC-CIA-New', c: 'Activation', s: 754, app: 8.8, dep: { ssisa: 0.4, psa: 1.1, gia: 0.1, eas: 0.7, cisa: 0.4, cia: 4.5 } },
-      { n: 'AC-GIA', c: 'Activation', s: 709, app: 31.9, dep: { ssisa: 1.7, psa: 3.1, gia: 7.6, eas: 1.0, cisa: 4.2, cia: 5.5 } },
-      { n: 'AC-CISA-New', c: 'Activation', s: 690, app: 11.3, dep: { ssisa: 0.7, psa: 1.7, gia: 0.0, eas: 0.6, cisa: 9.3, cia: 0.9 } },
+      { n: 'MK-PSA-16-1-2026-PSA500_Q1_Week3_Winner_Video', c: 'Marketing - PSA', s: 520880, app: 15.6, dep: { ssisa: 0.76, psa: 1.56, gia: 0.28, eas: 0.54, cisa: 2.13, cia: 2.81 } },
+      { n: 'MK-MULTI-14-1-2026-Savings_challenges_2026', c: 'Marketing - Multi', s: 433959, app: 3.7, dep: { ssisa: 0.25, psa: 0.47, gia: 0.09, eas: 0.22, cisa: 0.69, cia: 0.95 } },
+      { n: 'MK-MULTI-24-01-2026-3_Problems_Solved_CASH', c: 'Marketing - Multi', s: 399955, app: 4.7, dep: { ssisa: 0.47, psa: 0.71, gia: 0.17, eas: 0.36, cisa: 1.37, cia: 1.9 } },
+      { n: 'MK-ALL-1-1-2026-2026_New_Year_New_You', c: 'Marketing - All', s: 385628, app: 11.1, dep: { ssisa: 0.87, psa: 1.59, gia: 0.38, eas: 0.61, cisa: 2.18, cia: 3.34 } },
+      { n: 'MK-INVS-06-01-2026-0%_Fees_Last_Chance', c: 'Marketing - Investments', s: 384115, app: 11.6, dep: { ssisa: 0.11, psa: 0.96, gia: 0.05, eas: 0.38, cisa: 1.52, cia: 2.11 } },
+      { n: 'MK-PSA-1-1-2026-PSA500_Q1_Week1', c: 'Marketing - PSA', s: 363802, app: 24.5, dep: { ssisa: 0.97, psa: 1.88, gia: 0.36, eas: 0.73, cisa: 2.81, cia: 3.51 } },
+      { n: 'RT-Payday_Reminder_January_30012026', c: 'Retention', s: 257326, app: 5.5, dep: { ssisa: 0.31, psa: 0.69, gia: 0.13, eas: 0.31, cisa: 1.32, cia: 1.57 } },
+      { n: 'MK-PSA-09-01-2026-PSA500_Q1_Week2_Winner_Teaser', c: 'Marketing - PSA', s: 233810, app: 6.8, dep: { ssisa: 0.58, psa: 1.35, gia: 0.22, eas: 0.39, cisa: 1.2, cia: 2.25 } },
+      { n: 'MK-PSA-5-1-2026-Final_entries_December', c: 'Marketing - PSA', s: 96352, app: 40.1, dep: { ssisa: 2.53, psa: 9.11, gia: 1.13, eas: 1.54, cisa: 4.12, cia: 7.74 } },
+      { n: 'PR-ALL-23-01-2025-commercial_test_Pie_tax_2', c: 'Pre-activation', s: 70430, app: 7.3, dep: { ssisa: 0.23, psa: 0.44, gia: 0.14, eas: 0.58, cisa: 1.51, cia: 0.88 } },
+      { n: 'MK-CISA-20-1-2026-VRPs_Available', c: 'Marketing - CB ISA', s: 60107, app: 12.1, dep: { ssisa: 1.22, psa: 1.78, gia: 0.36, eas: 0.57, cisa: 5.24, cia: 3.88 } },
+      { n: 'MK-INVS-13-01-2026-News_W18', c: 'Marketing - Investments', s: 54612, app: 2.6, dep: { ssisa: 0.37, psa: 0.21, gia: 0.13, eas: 0.07, cisa: 0.21, cia: 0.35 } },
+      { n: 'RT-PSA_December_Winners_Announcement', c: 'Retention', s: 19321, app: 42.3, dep: { ssisa: 2.23, psa: 9.16, gia: 0.99, eas: 0.98, cisa: 2.38, cia: 5.14 } },
+      { n: 'PR-ALL-30-07-2025-CUR_survey', c: 'Pre-activation', s: 11174, app: 26.4, dep: { ssisa: 0.95, psa: 2.36, gia: 0.63, eas: 2.04, cisa: 0.39, cia: 8.04 } },
+      { n: 'MK-EAS-21-1-2026-Winback_3.45%_Loyalty_rate', c: 'Marketing - EAS', s: 11065, app: 9.4, dep: { ssisa: 0.34, psa: 0.6, gia: 0.33, eas: 1.68, cisa: 0.83, cia: 1.27 } },
+      { n: 'MK-EAS-22-1-2026-Winback_3.45%_Loyalty_rate_Push', c: 'Marketing - EAS', s: 8367, app: 3.9, dep: { ssisa: 0.07, psa: 0.1, gia: 0.04, eas: 0.41, cisa: 0.17, cia: 0.16 } },
+      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 6391, app: 27.2, dep: { ssisa: 8.9, psa: 3.82, gia: 0.7, eas: 0.86, cisa: 6.37, cia: 5.55 } },
+      { n: 'AB-Investing_V2', c: 'Abandonment', s: 5361, app: 32.5, dep: { ssisa: 4.91, psa: 3.38, gia: 1.4, eas: 1.32, cisa: 5.84, cia: 6.47 } },
+      { n: 'RT-Reactivation_V2', c: 'Retention', s: 4477, app: 5.7, dep: { ssisa: 0.47, psa: 1.07, gia: 0.2, eas: 0.42, cisa: 1.07, cia: 1.99 } },
+      { n: 'RT-EAS_Loyalty_offer_IAM', c: 'Retention', s: 2877, app: 78.9, dep: { ssisa: 1.53, psa: 2.57, gia: 0.76, eas: 7.99, cisa: 4.45, cia: 6.19 } },
+      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 2523, app: 18.2, dep: { ssisa: 3.29, psa: 3.53, gia: 1.31, eas: 1.78, cisa: 4.04, cia: 6.54 } },
+      { n: 'GR-Investments_Experienced', c: 'Growth', s: 1809, app: 9.5, dep: { ssisa: 0, psa: 0.72, gia: 0, eas: 0.39, cisa: 0.94, cia: 1.05 } },
+      { n: 'RT-EAS_14Day_BoostedRate_Expiry', c: 'Retention', s: 1638, app: 15.3, dep: { ssisa: 0.61, psa: 0.73, gia: 0.43, eas: 1.95, cisa: 1.1, cia: 2.08 } },
+      { n: 'RT-celebratory_6k_manual_saved', c: 'Retention', s: 1457, app: 14.4, dep: { ssisa: 0.89, psa: 1.58, gia: 0.69, eas: 0.55, cisa: 1.51, cia: 1.3 } },
+      { n: 'AC-CISA-Existing', c: 'Activation', s: 1440, app: 16.2, dep: { ssisa: 2.85, psa: 2.5, gia: 0.83, eas: 1.74, cisa: 2.92, cia: 3.96 } },
+      { n: 'AC-SSISA_v3', c: 'Activation', s: 1432, app: 30.5, dep: { ssisa: 6.15, psa: 2.72, gia: 1.12, eas: 1.33, cisa: 7.61, cia: 6.77 } },
+      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 1406, app: 21.9, dep: { ssisa: 1.07, psa: 1.64, gia: 0.71, eas: 1.07, cisa: 3.27, cia: 4.48 } },
+      { n: 'AC-EAS-Existing', c: 'Activation', s: 1385, app: 22.6, dep: { ssisa: 1.44, psa: 3.25, gia: 0.14, eas: 7.08, cisa: 3.9, cia: 4.48 } },
+      { n: 'MK-CISA-20-1-2026-VRPs_Available_Microsoft', c: 'Marketing - CB ISA', s: 1362, app: 12.8, dep: { ssisa: 0.81, psa: 1.91, gia: 0.44, eas: 0.44, cisa: 4.41, cia: 3.67 } },
+      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 1131, app: 28.6, dep: { ssisa: 1.24, psa: 1.5, gia: 0.53, eas: 1.06, cisa: 1.59, cia: 4.07 } },
+      { n: 'PR-ALL-24-10-2024-WealthScore_Feedback_Resend', c: 'Pre-activation', s: 1110, app: 35.6, dep: { ssisa: 3.78, psa: 6.58, gia: 1.35, eas: 3.15, cisa: 8.11, cia: 10.18 } },
+      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 1086, app: 29.1, dep: { ssisa: 7.64, psa: 4.7, gia: 2.67, eas: 1.38, cisa: 5.06, cia: 6.63 } },
+      { n: 'AB-SSISA_Transfers_V2', c: 'Abandonment', s: 1029, app: 40.8, dep: { ssisa: 9.91, psa: 5.44, gia: 4.28, eas: 1.46, cisa: 6.12, cia: 7.68 } },
+      { n: 'RT-5.25%_14Day_BoostedRate_Expiry', c: 'Retention', s: 1026, app: 17.3, dep: { ssisa: 1.66, psa: 2.83, gia: 0.39, eas: 1.27, cisa: 4.58, cia: 5.65 } },
+      { n: 'PR-Onboarding', c: 'Pre-activation', s: 991, app: 3.5, dep: { ssisa: 1.31, psa: 1.01, gia: 0.4, eas: 0, cisa: 1.21, cia: 0.71 } },
+      { n: 'GR-Investments_Beginners', c: 'Growth', s: 979, app: 11.1, dep: { ssisa: 0.1, psa: 2.15, gia: 0, eas: 1.84, cisa: 2.15, cia: 7.25 } },
+      { n: 'AC-CIA-Existing', c: 'Activation', s: 812, app: 12.6, dep: { ssisa: 0.99, psa: 1.97, gia: 0.86, eas: 1.11, cisa: 1.23, cia: 4.8 } },
+      { n: 'AC-CIA-New', c: 'Activation', s: 754, app: 8.8, dep: { ssisa: 0.4, psa: 1.06, gia: 0.13, eas: 0.66, cisa: 0.4, cia: 4.51 } },
+      { n: 'GR-Investments_Intermediate', c: 'Growth', s: 722, app: 15.1, dep: { ssisa: 0, psa: 1.25, gia: 0.14, eas: 0, cisa: 1.66, cia: 9 } },
+      { n: 'AC-GIA', c: 'Activation', s: 709, app: 31.9, dep: { ssisa: 1.69, psa: 3.1, gia: 7.62, eas: 0.99, cisa: 4.23, cia: 5.5 } },
+      { n: 'AC-CISA-New', c: 'Activation', s: 690, app: 11.3, dep: { ssisa: 0.72, psa: 1.74, gia: 0, eas: 0.58, cisa: 9.28, cia: 0.87 } },
+      { n: 'PR-Onboarding-PSA500', c: 'Pre-activation', s: 658, app: 3.3, dep: { ssisa: 0.15, psa: 0.3, gia: 0.3, eas: 0.15, cisa: 0.3, cia: 0 } },
+      { n: 'RT-Referrer_Journey', c: 'Retention', s: 512, app: 26.2, dep: { ssisa: 3.12, psa: 5.08, gia: 0.39, eas: 0.2, cisa: 2.73, cia: 2.93 } },
+      { n: 'MK-ALL-Goal_Deleted', c: 'Marketing - All', s: 383, app: 17, dep: { ssisa: 2.35, psa: 3.92, gia: 1.57, eas: 2.09, cisa: 3.92, cia: 5.74 } },
+      { n: 'AC-EAS-New', c: 'Activation', s: 367, app: 11.7, dep: { ssisa: 0.27, psa: 1.09, gia: 0, eas: 4.63, cisa: 0.82, cia: 0.82 } },
+      { n: 'GR-Investments_New_Actives', c: 'Growth', s: 366, app: 11.5, dep: { ssisa: 0, psa: 3.55, gia: 0, eas: 0, cisa: 0, cia: 3.01 } },
+      { n: 'RT-celebratory_500_autosaved', c: 'Retention', s: 300, app: 16.3, dep: { ssisa: 2.67, psa: 4.67, gia: 1, eas: 2.33, cisa: 1.67, cia: 7 } },
+      { n: 'MK-ALL-25%_GoalReached', c: 'Marketing - All', s: 242, app: 29.3, dep: { ssisa: 7.44, psa: 8.68, gia: 3.72, eas: 5.37, cisa: 5.79, cia: 7.44 } },
+      { n: 'MK-ALL-50%_GoalReached', c: 'Marketing - All', s: 212, app: 33.5, dep: { ssisa: 6.13, psa: 4.72, gia: 0.47, eas: 2.83, cisa: 8.02, cia: 11.79 } },
+      { n: 'MK-ALL-75%_GoalReached', c: 'Marketing - All', s: 176, app: 36.9, dep: { ssisa: 3.41, psa: 7.39, gia: 2.27, eas: 3.98, cisa: 10.23, cia: 12.5 } },
+      { n: 'MK-EAS-Goal_Unopened_LinkedAccount', c: 'Marketing - EAS', s: 139, app: 12.9, dep: { ssisa: 2.88, psa: 2.16, gia: 0, eas: 2.16, cisa: 7.19, cia: 11.51 } },
+      { n: 'AC-Referee_Journey', c: 'Activation', s: 127, app: 20.5, dep: { ssisa: 0.79, psa: 7.09, gia: 0, eas: 3.94, cisa: 3.15, cia: 0 } },
+      { n: 'MK-CISA-Goal_Unopened_LinkedAccount', c: 'Marketing - CB ISA', s: 119, app: 19.3, dep: { ssisa: 0, psa: 6.72, gia: 0, eas: 2.52, cisa: 3.36, cia: 7.56 } },
+      { n: 'PR-SSISA_v2', c: 'Pre-activation', s: 103, app: 31.1, dep: { ssisa: 8.74, psa: 2.91, gia: 0.97, eas: 0.97, cisa: 6.8, cia: 0 } },
+      { n: 'MK-SSISA-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 103, app: 17.5, dep: { ssisa: 2.91, psa: 1.94, gia: 0.97, eas: 0.97, cisa: 0.97, cia: 2.91 } },
+      { n: 'MK-GIA-Goal_Unopened_LinkedAccount', c: 'Marketing - GIA', s: 77, app: 26, dep: { ssisa: 2.6, psa: 6.49, gia: 3.9, eas: 1.3, cisa: 1.3, cia: 6.49 } },
+      { n: 'AB-Onboarding_Product_Abandonment', c: 'Abandonment', s: 66, app: 10.6, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0 } },
+      { n: 'MK-PSA-23-12-2025-PSA500_EOM', c: 'Marketing - PSA', s: 51, app: 70.6, dep: { ssisa: 0, psa: 7.84, gia: 1.96, eas: 0, cisa: 11.76, cia: 13.73 } },
+      { n: 'PR-GIA_v2', c: 'Pre-activation', s: 47, app: 27.7, dep: { ssisa: 0, psa: 4.26, gia: 2.13, eas: 0, cisa: 0, cia: 0 } },
+      { n: 'AB-CISA_Transfer_v2', c: 'Abandonment', s: 41, app: 29.3, dep: { ssisa: 0, psa: 0, gia: 0, eas: 4.88, cisa: 9.76, cia: 0 } },
+      { n: 'MK-CIAS-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 36, app: 11.1, dep: { ssisa: 0, psa: 2.78, gia: 2.78, eas: 0, cisa: 2.78, cia: 2.78 } },
+      { n: 'RT-EAS_in-app_loyalty_offer_promo_applied', c: 'Retention', s: 30, app: 30, dep: { ssisa: 6.67, psa: 0, gia: 0, eas: 3.33, cisa: 3.33, cia: 3.33 } },
+      { n: 'RT-Referee_Deposit_Success', c: 'Retention', s: 24, app: 20.8, dep: { ssisa: 0, psa: 4.17, gia: 0, eas: 0, cisa: 0, cia: 4.17 } },
+      { n: 'PR-INVS-ISA_Transfer_Request_Survey', c: 'Pre-activation', s: 22, app: 68.2, dep: { ssisa: 36.36, psa: 4.55, gia: 9.09, eas: 0, cisa: 13.64, cia: 9.09 } },
+      { n: 'MK-PSA-23-01-2026-PSA500_MarketingPreference', c: 'Marketing - PSA', s: 20, app: 60, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 20, cia: 0 } }
     ]
   },
   feb: {
     label: 'February 2026',
     days: 28, elapsed: 28, partial: false,
     comms: [
-      { n: 'MK-PSA-11-02-2026-PSA500_Reannouncement', c: 'Marketing - PSA', s: 406000, app: 16.2, dep: { ssisa: 0.7, psa: 2.1, gia: 0.3, eas: 0.5, cisa: 2.0, cia: 2.6 } },
-      { n: 'RT-Payday_Reminder_February_27022026', c: 'Retention', s: 264000, app: 5.2, dep: { ssisa: 0.8, psa: 1.2, gia: 0.3, eas: 0.5, cisa: 1.7, cia: 2.3 } },
-      { n: 'MK-CIAS-03-02-2026-Give20_1K_Referral_Incentive', c: 'Marketing - Other', s: 96800, app: 36.3, dep: { ssisa: 2.0, psa: 2.7, gia: 0.9, eas: 1.7, cisa: 4.7, cia: 11.4 } },
-      { n: 'MK-ALL-11-02-2026-BBA_Nudge_2026', c: 'Marketing - All', s: 73700, app: 6.3, dep: { ssisa: 0.7, psa: 1.8, gia: 0.2, eas: 0.5, cisa: 1.2, cia: 3.2 } },
-      { n: 'MK-EAS-03-02-2026-0.31%_Boost_TOPUP25k', c: 'Marketing - EAS', s: 52400, app: 7.3, dep: { ssisa: 0.5, psa: 0.7, gia: 0.3, eas: 0.2, cisa: 1.5, cia: 2.0 } },
-      { n: 'MK-INVS-07-02-2026-News_W19', c: 'Marketing - Investments', s: 45700, app: 2.3, dep: { ssisa: 0.4, psa: 0.3, gia: 0.2, eas: 0.1, cisa: 0.2, cia: 0.5 } },
-      { n: 'MK-INVS-20-02-2026-ii-14-launch', c: 'Marketing - Investments', s: 34900, app: 13.0, dep: { ssisa: 0.7, psa: 2.3, gia: 0.6, eas: 0.8, cisa: 2.7, cia: 5.0 } },
-      { n: 'MK-INVS-06-02-2026-ii-13-invest30', c: 'Marketing - Investments', s: 29900, app: 21.4, dep: { ssisa: 2.5, psa: 1.8, gia: 1.9, eas: 1.0, cisa: 2.6, cia: 3.3 } },
-      { n: 'MK-ALL-27-02-2026-Referral_£50_Incentive', c: 'Marketing - All', s: 26600, app: 8.1, dep: { ssisa: 0.8, psa: 0.5, gia: 0.4, eas: 0.5, cisa: 1.6, cia: 1.6 } },
-      { n: 'MK-INVS-10-02-2026-ii-13-invest30-reminder', c: 'Marketing - Investments', s: 26500, app: 18.8, dep: { ssisa: 1.7, psa: 1.7, gia: 1.4, eas: 0.8, cisa: 2.2, cia: 2.9 } },
-      { n: 'MK-EAS-20-02-2026-0.31%_Boost_TOPUP25k', c: 'Marketing - EAS', s: 26100, app: 2.3, dep: { ssisa: 0.3, psa: 0.2, gia: 0.1, eas: 0.0, cisa: 0.8, cia: 0.8 } },
-      { n: 'MK-EAS-10-02-2026-Winback_3.50%_Loyalty_rate', c: 'Marketing - EAS', s: 20500, app: 5.2, dep: { ssisa: 0.2, psa: 0.5, gia: 0.2, eas: 0.6, cisa: 0.4, cia: 0.6 } },
-      { n: 'MK-PSA-26-02-2026-PSA_Referral_500Entries', c: 'Marketing - PSA', s: 13900, app: 16.2, dep: { ssisa: 2.7, psa: 9.9, gia: 1.2, eas: 1.5, cisa: 3.6, cia: 6.9 } },
-      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 5530, app: 23.1, dep: { ssisa: 5.8, psa: 3.3, gia: 0.4, eas: 0.8, cisa: 5.9, cia: 3.6 } },
-      { n: 'GR-PSA500_£150_Incentive', c: 'Growth', s: 5270, app: 32.5, dep: { ssisa: 0.8, psa: 1.7, gia: 0.9, eas: 0.9, cisa: 0.4, cia: 2.1 } },
-      { n: 'RT-Reactivation_V2', c: 'Retention', s: 3980, app: 4.4, dep: { ssisa: 0.4, psa: 0.7, gia: 0.3, eas: 0.3, cisa: 1.2, cia: 2.0 } },
-      { n: 'AB-Investing_V2', c: 'Abandonment', s: 2800, app: 29.5, dep: { ssisa: 4.4, psa: 3.3, gia: 1.9, eas: 1.6, cisa: 6.1, cia: 6.0 } },
-      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 2260, app: 28.4, dep: { ssisa: 1.1, psa: 1.9, gia: 0.8, eas: 0.3, cisa: 2.1, cia: 30.5 } },
-      { n: 'AC-SSISA_v3', c: 'Activation', s: 2150, app: 33.6, dep: { ssisa: 9.3, psa: 2.6, gia: 0.6, eas: 1.2, cisa: 6.7, cia: 4.7 } },
-      { n: 'AC-EAS-Existing', c: 'Activation', s: 1630, app: 22.0, dep: { ssisa: 1.3, psa: 2.5, gia: 1.4, eas: 7.9, cisa: 3.1, cia: 5.0 } },
-      { n: 'AC-GIA', c: 'Activation', s: 1510, app: 34.2, dep: { ssisa: 1.8, psa: 3.6, gia: 6.2, eas: 1.5, cisa: 3.1, cia: 4.8 } },
-      { n: 'MK-ALL-10-02-2026-Feb_deposit_incentive', c: 'Marketing - All', s: 1480, app: 39.5, dep: { ssisa: 3.2, psa: 10.6, gia: 0.9, eas: 3.5, cisa: 3.4, cia: 5.8 } },
-      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 1440, app: 16.4, dep: { ssisa: 3.4, psa: 4.0, gia: 1.2, eas: 2.2, cisa: 4.1, cia: 5.4 } },
-      { n: 'PR-Onboarding', c: 'Pre-activation', s: 1330, app: 3.1, dep: { ssisa: 0.4, psa: 0.1, gia: 0.2, eas: 0.4, cisa: 0.5, cia: 0.7 } },
-      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 1260, app: 25.1, dep: { ssisa: 0.8, psa: 1.4, gia: 0.7, eas: 1.3, cisa: 1.3, cia: 3.3 } },
-      { n: 'AC-CISA-Existing', c: 'Activation', s: 1170, app: 12.3, dep: { ssisa: 2.3, psa: 2.0, gia: 0.3, eas: 1.2, cisa: 3.6, cia: 4.2 } },
-      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 1140, app: 25.3, dep: { ssisa: 4.2, psa: 3.3, gia: 2.2, eas: 1.3, cisa: 4.7, cia: 3.8 } },
-      { n: 'AC-CIA-New', c: 'Activation', s: 936, app: 16.7, dep: { ssisa: 0.6, psa: 2.8, gia: 0.6, eas: 0.5, cisa: 0.7, cia: 12.7 } },
-      { n: 'AC-CIA-Existing', c: 'Activation', s: 816, app: 11.6, dep: { ssisa: 1.5, psa: 1.3, gia: 0.7, eas: 1.1, cisa: 2.0, cia: 2.9 } },
-      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS', c: 'Retention', s: 728, app: 32.7, dep: { ssisa: 0.7, psa: 1.9, gia: 0.4, eas: 0.4, cisa: 1.4, cia: 25.3 } },
-      { n: 'AC-CISA-New', c: 'Activation', s: 522, app: 11.5, dep: { ssisa: 1.0, psa: 1.3, gia: 0.6, eas: 1.3, cisa: 5.6, cia: 1.7 } },
-      { n: 'RT-PSA_January_Winners_Announcement', c: 'Retention', s: 428, app: 37.6, dep: { ssisa: 2.8, psa: 10.3, gia: 1.2, eas: 0.9, cisa: 0.7, cia: 5.4 } },
+      { n: 'MK-PSA-11-02-2026-PSA500_Reannouncement', c: 'Marketing - PSA', s: 406108, app: 16.2, dep: { ssisa: 0.68, psa: 2.13, gia: 0.27, eas: 0.55, cisa: 2.03, cia: 2.62 } },
+      { n: 'RT-Payday_Reminder_February_27022026', c: 'Retention', s: 263691, app: 5.2, dep: { ssisa: 0.76, psa: 1.21, gia: 0.28, eas: 0.47, cisa: 1.66, cia: 2.35 } },
+      { n: 'MK-CIAS-03-02-2026-Give20_1K_Referral_Incentive', c: 'Marketing - Other', s: 96798, app: 36.3, dep: { ssisa: 1.99, psa: 2.73, gia: 0.87, eas: 1.68, cisa: 4.68, cia: 11.42 } },
+      { n: 'MK-ALL-11-02-2026-BBA_Nudge_2026', c: 'Marketing - All', s: 73725, app: 6.3, dep: { ssisa: 0.66, psa: 1.82, gia: 0.25, eas: 0.46, cisa: 1.2, cia: 3.18 } },
+      { n: 'MK-EAS-03-02-2026-0.31%_Boost_TOPUP25k', c: 'Marketing - EAS', s: 52388, app: 7.3, dep: { ssisa: 0.48, psa: 0.67, gia: 0.31, eas: 0.16, cisa: 1.47, cia: 2.03 } },
+      { n: 'MK-INVS-07-02-2026-News_W19', c: 'Marketing - Investments', s: 45724, app: 2.3, dep: { ssisa: 0.42, psa: 0.32, gia: 0.18, eas: 0.09, cisa: 0.23, cia: 0.47 } },
+      { n: 'MK-INVS-20-02-2026-ii-14-launch', c: 'Marketing - Investments', s: 34910, app: 13, dep: { ssisa: 0.67, psa: 2.31, gia: 0.59, eas: 0.8, cisa: 2.67, cia: 5 } },
+      { n: 'MK-INVS-06-02-2026-ii-13-invest30', c: 'Marketing - Investments', s: 29944, app: 21.4, dep: { ssisa: 2.54, psa: 1.84, gia: 1.9, eas: 0.99, cisa: 2.62, cia: 3.34 } },
+      { n: 'MK-ALL-27-02-2026-Referral_£50_Incentive', c: 'Marketing - All', s: 26597, app: 8.1, dep: { ssisa: 0.75, psa: 0.51, gia: 0.43, eas: 0.52, cisa: 1.6, cia: 1.59, smisa: 0.02 } },
+      { n: 'MK-INVS-10-02-2026-ii-13-invest30-reminder', c: 'Marketing - Investments', s: 26494, app: 18.8, dep: { ssisa: 1.74, psa: 1.68, gia: 1.37, eas: 0.79, cisa: 2.17, cia: 2.89 } },
+      { n: 'MK-EAS-20-02-2026-0.31%_Boost_TOPUP25k', c: 'Marketing - EAS', s: 26112, app: 2.3, dep: { ssisa: 0.28, psa: 0.24, gia: 0.12, eas: 0.04, cisa: 0.76, cia: 0.84 } },
+      { n: 'MK-EAS-10-02-2026-Winback_3.50%_Loyalty_rate', c: 'Marketing - EAS', s: 20500, app: 5.2, dep: { ssisa: 0.19, psa: 0.5, gia: 0.17, eas: 0.61, cisa: 0.36, cia: 0.59 } },
+      { n: 'MK-PSA-26-02-2026-PSA_Referral_500Entries', c: 'Marketing - PSA', s: 13900, app: 16.2, dep: { ssisa: 2.71, psa: 9.95, gia: 1.19, eas: 1.45, cisa: 3.65, cia: 6.94, smisa: 0.01 } },
+      { n: 'PR-ALL-30-07-2025-CUR_survey', c: 'Pre-activation', s: 5766, app: 24.1, dep: { ssisa: 0.97, psa: 2.29, gia: 0.66, eas: 2.57, cisa: 0.14, cia: 8.74 } },
+      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 5526, app: 23.1, dep: { ssisa: 5.85, psa: 3.26, gia: 0.38, eas: 0.78, cisa: 5.88, cia: 3.6 } },
+      { n: 'GR-PSA500_£150_Incentive', c: 'Growth', s: 5272, app: 32.5, dep: { ssisa: 0.83, psa: 1.65, gia: 0.87, eas: 0.93, cisa: 0.4, cia: 2.09 } },
+      { n: 'RT-Reactivation_V2', c: 'Retention', s: 3970, app: 4.3, dep: { ssisa: 0.43, psa: 0.71, gia: 0.28, eas: 0.33, cisa: 1.18, cia: 1.94 } },
+      { n: 'AB-Investing_V2', c: 'Abandonment', s: 2797, app: 29.5, dep: { ssisa: 4.4, psa: 3.32, gia: 1.89, eas: 1.61, cisa: 6.11, cia: 6.04 } },
+      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 2262, app: 28.5, dep: { ssisa: 1.11, psa: 1.9, gia: 0.75, eas: 0.31, cisa: 2.12, cia: 30.46 } },
+      { n: 'AC-SSISA_v3', c: 'Activation', s: 2149, app: 33.6, dep: { ssisa: 9.26, psa: 2.56, gia: 0.56, eas: 1.21, cisa: 6.75, cia: 4.75 } },
+      { n: 'AC-EAS-Existing', c: 'Activation', s: 1630, app: 22, dep: { ssisa: 1.35, psa: 2.45, gia: 1.41, eas: 7.85, cisa: 3.13, cia: 5.03 } },
+      { n: 'AC-GIA', c: 'Activation', s: 1514, app: 34.2, dep: { ssisa: 1.85, psa: 3.57, gia: 6.21, eas: 1.45, cisa: 3.1, cia: 4.76 } },
+      { n: 'MK-ALL-10-02-2026-Feb_deposit_incentive', c: 'Marketing - All', s: 1480, app: 39.5, dep: { ssisa: 3.24, psa: 10.61, gia: 0.95, eas: 3.51, cisa: 3.38, cia: 5.81 } },
+      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 1440, app: 16.4, dep: { ssisa: 3.4, psa: 3.96, gia: 1.18, eas: 2.22, cisa: 4.1, cia: 5.35 } },
+      { n: 'PR-Onboarding', c: 'Pre-activation', s: 1325, app: 3.1, dep: { ssisa: 0.38, psa: 0.08, gia: 0.15, eas: 0.38, cisa: 0.53, cia: 0.68 } },
+      { n: 'GR-Investments_Experienced', c: 'Growth', s: 1256, app: 10.2, dep: { ssisa: 0, psa: 0.24, gia: 0, eas: 0.48, cisa: 0.4, cia: 1.91 } },
+      { n: 'RT-celebratory_6k_manual_saved', c: 'Retention', s: 1227, app: 12.7, dep: { ssisa: 0.33, psa: 1.3, gia: 0.41, eas: 0.9, cisa: 1.06, cia: 1.14 } },
+      { n: 'AC-CISA-Existing', c: 'Activation', s: 1174, app: 16.4, dep: { ssisa: 2.3, psa: 1.96, gia: 0.34, eas: 1.19, cisa: 3.58, cia: 4.17 } },
+      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 1138, app: 25.3, dep: { ssisa: 4.22, psa: 3.34, gia: 2.2, eas: 1.32, cisa: 4.75, cia: 3.78 } },
+      { n: 'RT-EAS_14Day_BoostedRate_Expiry', c: 'Retention', s: 1071, app: 17.1, dep: { ssisa: 1.12, psa: 2.71, gia: 0.56, eas: 4.95, cisa: 2.15, cia: 5.51, smisa: 0.09 } },
+      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 1065, app: 25.3, dep: { ssisa: 0.66, psa: 1.22, gia: 0.75, eas: 1.41, cisa: 1.5, cia: 3.57 } },
+      { n: 'RT-5.25%_14Day_BoostedRate_Expiry', c: 'Retention', s: 944, app: 16.6, dep: { ssisa: 1.8, psa: 2.01, gia: 0.74, eas: 0.64, cisa: 6.25, cia: 5.51 } },
+      { n: 'AC-CIA-New', c: 'Activation', s: 936, app: 16.7, dep: { ssisa: 0.64, psa: 2.78, gia: 0.64, eas: 0.53, cisa: 0.75, cia: 12.71 } },
+      { n: 'AC-CIA-Existing', c: 'Activation', s: 816, app: 11.6, dep: { ssisa: 1.47, psa: 1.35, gia: 0.74, eas: 1.1, cisa: 1.96, cia: 2.94 } },
+      { n: 'AB-SSISA_Transfers_V2', c: 'Abandonment', s: 763, app: 41, dep: { ssisa: 9.83, psa: 5.5, gia: 3.93, eas: 1.57, cisa: 5.77, cia: 6.42 } },
+      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS', c: 'Retention', s: 728, app: 32.8, dep: { ssisa: 0.69, psa: 1.92, gia: 0.41, eas: 0.41, cisa: 1.37, cia: 25.27 } },
+      { n: 'PR-ALL-24-10-2024-WealthScore_Feedback_Resend', c: 'Pre-activation', s: 560, app: 40, dep: { ssisa: 7.14, psa: 7.14, gia: 2.14, eas: 3.04, cisa: 7.86, cia: 10 } },
+      { n: 'AC-CISA-New', c: 'Activation', s: 522, app: 11.5, dep: { ssisa: 0.96, psa: 1.34, gia: 0.57, eas: 1.34, cisa: 5.56, cia: 1.72 } },
+      { n: 'RT-EAS_Loyalty_offer_IAM', c: 'Retention', s: 478, app: 83.7, dep: { ssisa: 4.6, psa: 6.07, gia: 1.46, eas: 14.44, cisa: 7.11, cia: 12.34 } },
+      { n: 'GR-Investments_Beginners', c: 'Growth', s: 454, app: 13.2, dep: { ssisa: 0.66, psa: 3.52, gia: 0, eas: 2.86, cisa: 2.42, cia: 3.08 } },
+      { n: 'RT-celebratory_500_autosaved', c: 'Retention', s: 439, app: 16.4, dep: { ssisa: 1.59, psa: 3.19, gia: 1.59, eas: 1.59, cisa: 1.82, cia: 8.88 } },
+      { n: 'RT-PSA_January_Winners_Announcement', c: 'Retention', s: 428, app: 37.6, dep: { ssisa: 2.8, psa: 10.28, gia: 1.17, eas: 0.93, cisa: 0.7, cia: 5.37 } },
+      { n: 'AC-EAS-New', c: 'Activation', s: 391, app: 13, dep: { ssisa: 0.51, psa: 2.05, gia: 1.02, eas: 5.88, cisa: 1.28, cia: 0.51 } },
+      { n: 'RT-Referrer_Journey', c: 'Retention', s: 366, app: 21.9, dep: { ssisa: 1.91, psa: 4.1, gia: 1.37, eas: 1.09, cisa: 1.37, cia: 1.91 } },
+      { n: 'GR-Investments_Intermediate', c: 'Growth', s: 293, app: 14.3, dep: { ssisa: 0, psa: 3.75, gia: 0, eas: 0, cisa: 3.07, cia: 11.26 } },
+      { n: 'AB-Onboarding_Product_Abandonment', c: 'Abandonment', s: 288, app: 13.5, dep: { ssisa: 0, psa: 0.35, gia: 0, eas: 0, cisa: 1.04, cia: 0.35 } },
+      { n: 'PR-SSISA_v2', c: 'Pre-activation', s: 264, app: 50.8, dep: { ssisa: 12.12, psa: 5.3, gia: 1.14, eas: 0, cisa: 1.52, cia: 4.55 } },
+      { n: 'PR-GIA_v2', c: 'Pre-activation', s: 219, app: 62.1, dep: { ssisa: 0.46, psa: 8.68, gia: 8.68, eas: 0, cisa: 0.46, cia: 1.83 } },
+      { n: 'MK-ALL-25%_GoalReached', c: 'Marketing - All', s: 212, app: 29.2, dep: { ssisa: 7.08, psa: 9.43, gia: 2.36, eas: 4.25, cisa: 8.02, cia: 16.98 } },
+      { n: 'MK-ALL-Goal_Deleted', c: 'Marketing - All', s: 205, app: 15.6, dep: { ssisa: 2.44, psa: 4.88, gia: 0.98, eas: 1.95, cisa: 4.39, cia: 6.34 } },
+      { n: 'MK-ALL-50%_GoalReached', c: 'Marketing - All', s: 202, app: 32.2, dep: { ssisa: 3.47, psa: 5.94, gia: 0.99, eas: 3.96, cisa: 8.91, cia: 10.89 } },
+      { n: 'GR-Investments_New_Actives', c: 'Growth', s: 188, app: 14.4, dep: { ssisa: 0.53, psa: 5.85, gia: 0.53, eas: 1.6, cisa: 1.06, cia: 2.13 } },
+      { n: 'MK-ALL-75%_GoalReached', c: 'Marketing - All', s: 130, app: 28.5, dep: { ssisa: 7.69, psa: 8.46, gia: 0, eas: 3.08, cisa: 13.85, cia: 11.54 } },
+      { n: 'AC-Referee_Journey', c: 'Activation', s: 124, app: 21, dep: { ssisa: 1.61, psa: 8.87, gia: 0, eas: 0, cisa: 0.81, cia: 8.87 } },
+      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 119, app: 23.5, dep: { ssisa: 0.84, psa: 3.36, gia: 2.52, eas: 0.84, cisa: 3.36, cia: 1.68 } },
+      { n: 'MK-EAS-Goal_Unopened_LinkedAccount', c: 'Marketing - EAS', s: 77, app: 18.2, dep: { ssisa: 1.3, psa: 5.19, gia: 1.3, eas: 1.3, cisa: 5.19, cia: 2.6 } },
+      { n: 'MK-CISA-Goal_Unopened_LinkedAccount', c: 'Marketing - CB ISA', s: 69, app: 5.8, dep: { ssisa: 1.45, psa: 1.45, gia: 1.45, eas: 5.8, cisa: 0, cia: 4.35 } },
+      { n: 'MK-SSISA-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 58, app: 12.1, dep: { ssisa: 1.72, psa: 0, gia: 0, eas: 1.72, cisa: 5.17, cia: 6.9 } },
+      { n: 'MK-GIA-Goal_Unopened_LinkedAccount', c: 'Marketing - GIA', s: 33, app: 15.2, dep: { ssisa: 9.09, psa: 21.21, gia: 6.06, eas: 6.06, cisa: 3.03, cia: 12.12 } },
+      { n: 'MK-CIAS-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 21, app: 23.8, dep: { ssisa: 0, psa: 0, gia: 0, eas: 4.76, cisa: 4.76, cia: 4.76 } }
     ]
   },
   mar: {
     label: 'March 2026',
     days: 31, elapsed: 31, partial: false,
     comms: [
-      { n: 'MK-PSA-18-03-2026-PSA500_Week3', c: 'Marketing - PSA', s: 439000, app: 15.1, dep: { ssisa: 0.8, psa: 2.4, gia: 0.3, eas: 0.6, cisa: 3.2, cia: 3.1 } },
-      { n: 'MK-ALL-10-03-2026-One_month_to_go_ISA_Season', c: 'Marketing - All', s: 413000, app: 12.9, dep: { ssisa: 0.6, psa: 1.8, gia: 0.2, eas: 0.5, cisa: 2.3, cia: 2.7 } },
-      { n: 'MK-ALL-24-03-2026-One_week_to_go_ISA_Season', c: 'Marketing - All', s: 409000, app: 18.6, dep: { ssisa: 1.3, psa: 2.7, gia: 0.4, eas: 1.0, cisa: 5.2, cia: 4.6 } },
-      { n: 'MK-PSA-27-03-2026-PSA500_LastChance', c: 'Marketing - PSA', s: 269000, app: 13.9, dep: { ssisa: 1.1, psa: 2.1, gia: 0.3, eas: 0.7, cisa: 3.7, cia: 3.1 } },
-      { n: 'MK-MULTI-26-03-2026-Payday_Reminder', c: 'Marketing - Multi', s: 268000, app: 6.0, dep: { ssisa: 0.7, psa: 1.3, gia: 0.2, eas: 0.5, cisa: 2.3, cia: 2.3 } },
-      { n: 'MK-CISA-20-03-2026-Allowance_reminder', c: 'Marketing - CB ISA', s: 131000, app: 7.7, dep: { ssisa: 1.0, psa: 1.4, gia: 0.2, eas: 0.5, cisa: 5.6, cia: 2.4 } },
-      { n: 'MK-INVS-19-03-2026-ii-15-launch', c: 'Marketing - Investments', s: 109000, app: 11.4, dep: { ssisa: 0.3, psa: 1.7, gia: 0.1, eas: 0.6, cisa: 2.2, cia: 3.6 } },
-      { n: 'MK-ALL-PSA500_IAM_13032026', c: 'Marketing - All', s: 98600, app: 53.1, dep: { ssisa: 2.9, psa: 7.6, gia: 0.9, eas: 2.4, cisa: 12.5, cia: 10.8 } },
-      { n: 'MK-INVS-13-03-2026-News_W20', c: 'Marketing - Investments', s: 54700, app: 0.7, dep: { ssisa: 0.1, psa: 0.1, gia: 0.0, eas: 0.0, cisa: 0.1, cia: 0.1 } },
-      { n: 'MK-MULTI-28-03-2026-Founder_Letter_MaxedOut', c: 'Marketing - Multi', s: 28300, app: 12.1, dep: { ssisa: 0.3, psa: 1.3, gia: 0.5, eas: 1.0, cisa: 1.2, cia: 2.5 } },
-      { n: 'PR-ALL-22-01-2026-investments_survey_ongoing', c: 'Pre-activation', s: 17300, app: 64.7, dep: { ssisa: 14.6, psa: 7.8, gia: 4.1, eas: 2.6, cisa: 12.2, cia: 11.2 } },
-      { n: 'RT-Reactivation_V2', c: 'Retention', s: 13400, app: 3.1, dep: { ssisa: 0.1, psa: 0.6, gia: 0.0, eas: 0.1, cisa: 0.4, cia: 0.8 } },
-      { n: 'AC-SSISA_v3', c: 'Activation', s: 5730, app: 27.0, dep: { ssisa: 6.6, psa: 3.1, gia: 0.7, eas: 0.8, cisa: 5.5, cia: 4.9 } },
-      { n: 'PR-ALL-07-03-2026-Wealth_Plan_Survey', c: 'Pre-activation', s: 5230, app: 16.9, dep: { ssisa: 4.7, psa: 6.2, gia: 1.4, eas: 2.4, cisa: 4.8, cia: 9.5 } },
-      { n: 'MK-PSA-26-02-2026-PSA_Referral_500Entries', c: 'Marketing - PSA', s: 5080, app: 86.8, dep: { ssisa: 4.9, psa: 19.6, gia: 2.1, eas: 3.0, cisa: 8.5, cia: 13.3 } },
-      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 4910, app: 19.0, dep: { ssisa: 4.1, psa: 3.0, gia: 0.2, eas: 0.5, cisa: 3.3, cia: 3.8 } },
-      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 2500, app: 22.8, dep: { ssisa: 0.9, psa: 1.6, gia: 0.3, eas: 0.7, cisa: 1.2, cia: 2.6 } },
-      { n: 'AC-GIA', c: 'Activation', s: 2410, app: 23.8, dep: { ssisa: 2.6, psa: 4.2, gia: 4.1, eas: 1.2, cisa: 4.1, cia: 5.2 } },
-      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 2400, app: 21.8, dep: { ssisa: 0.6, psa: 1.6, gia: 0.3, eas: 0.7, cisa: 1.8, cia: 17.6 } },
-      { n: 'MK-ALL-27-02-2026-Referral_£50_Incentive', c: 'Marketing - All', s: 2240, app: 56.1, dep: { ssisa: 1.9, psa: 1.5, gia: 1.3, eas: 2.3, cisa: 9.7, cia: 7.7 } },
-      { n: 'AB-SignUp_Abandonment', c: 'Abandonment', s: 1780, app: 0.5, dep: { ssisa: 0.0, psa: 0.0, gia: 0.0, eas: 0.0, cisa: 0.0, cia: 0.2 } },
-      { n: 'AC-CIA-New', c: 'Activation', s: 1680, app: 9.5, dep: { ssisa: 0.5, psa: 1.1, gia: 0.0, eas: 0.1, cisa: 0.5, cia: 8.9 } },
-      { n: 'PR-Onboarding_Mar26-PSA500', c: 'Pre-activation', s: 1670, app: 3.9, dep: { ssisa: 0.4, psa: 0.7, gia: 0.1, eas: 0.5, cisa: 1.0, cia: 0.7 } },
-      { n: 'AC-EAS-Existing', c: 'Activation', s: 1550, app: 18.8, dep: { ssisa: 1.0, psa: 2.6, gia: 0.8, eas: 6.6, cisa: 2.7, cia: 5.1 } },
-      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 1440, app: 16.2, dep: { ssisa: 3.8, psa: 4.6, gia: 1.6, eas: 2.9, cisa: 3.9, cia: 6.0 } },
-      { n: 'AC-CISA-Existing', c: 'Activation', s: 1360, app: 12.3, dep: { ssisa: 1.4, psa: 2.5, gia: 0.4, eas: 0.8, cisa: 4.0, cia: 3.4 } },
-      { n: 'RT-Issue_4_EAS_auto_application', c: 'Retention', s: 1310, app: 14.5, dep: { ssisa: 1.9, psa: 3.2, gia: 0.7, eas: 5.1, cisa: 2.8, cia: 5.2 } },
-      { n: 'AB-Investing_V2', c: 'Abandonment', s: 1300, app: 23.3, dep: { ssisa: 2.6, psa: 3.3, gia: 0.6, eas: 1.6, cisa: 6.9, cia: 5.4 } },
-      { n: 'AC-CISA-New', c: 'Activation', s: 671, app: 11.6, dep: { ssisa: 0.4, psa: 1.0, gia: 0.3, eas: 0.3, cisa: 8.2, cia: 0.1 } },
-      { n: 'RT-PSA_February_Winners_Announcement_2026', c: 'Retention', s: 429, app: 31.0, dep: { ssisa: 1.4, psa: 8.9, gia: 1.2, eas: 0.2, cisa: 0.7, cia: 2.8 } },
+      { n: 'MK-PSA-18-03-2026-PSA500_Week3', c: 'Marketing - PSA', s: 439366, app: 15.1, dep: { ssisa: 0.79, psa: 2.43, gia: 0.26, eas: 0.63, cisa: 3.15, cia: 3.1, smisa: 0.02 } },
+      { n: 'MK-ALL-10-03-2026-One_month_to_go_ISA_Season', c: 'Marketing - All', s: 413306, app: 12.9, dep: { ssisa: 0.59, psa: 1.77, gia: 0.19, eas: 0.48, cisa: 2.25, cia: 2.67, smisa: 0.02 } },
+      { n: 'MK-ALL-24-03-2026-One_week_to_go_ISA_Season', c: 'Marketing - All', s: 408945, app: 18.6, dep: { ssisa: 1.26, psa: 2.71, gia: 0.36, eas: 0.96, cisa: 5.19, cia: 4.63, smisa: 0.03 } },
+      { n: 'MK-PSA-27-03-2026-PSA500_LastChance', c: 'Marketing - PSA', s: 269227, app: 13.9, dep: { ssisa: 1.13, psa: 2.13, gia: 0.34, eas: 0.7, cisa: 3.75, cia: 3.06, smisa: 0.01 } },
+      { n: 'MK-MULTI-26-03-2026-Payday_Reminder', c: 'Marketing - Multi', s: 268247, app: 6, dep: { ssisa: 0.72, psa: 1.25, gia: 0.24, eas: 0.51, cisa: 2.3, cia: 2.34, smisa: 0.05 } },
+      { n: 'MK-CISA-20-03-2026-Allowance_reminder', c: 'Marketing - CB ISA', s: 131276, app: 7.7, dep: { ssisa: 0.99, psa: 1.42, gia: 0.2, eas: 0.49, cisa: 5.56, cia: 2.36, smisa: 0.09 } },
+      { n: 'MK-INVS-19-03-2026-ii-15-launch', c: 'Marketing - Investments', s: 108557, app: 11.4, dep: { ssisa: 0.28, psa: 1.71, gia: 0.14, eas: 0.64, cisa: 2.22, cia: 3.65, smisa: 0.02 } },
+      { n: 'MK-ALL-PSA500_IAM_13032026', c: 'Marketing - All', s: 98578, app: 53.1, dep: { ssisa: 2.89, psa: 7.64, gia: 0.9, eas: 2.36, cisa: 12.53, cia: 10.82, smisa: 0.01 } },
+      { n: 'MK-INVS-13-03-2026-News_W20', c: 'Marketing - Investments', s: 54696, app: 0.7, dep: { ssisa: 0.09, psa: 0.09, gia: 0.04, eas: 0.02, cisa: 0.09, cia: 0.12, smisa: 0 } },
+      { n: 'MK-MULTI-28-03-2026-Founder_Letter_MaxedOut', c: 'Marketing - Multi', s: 28342, app: 12.1, dep: { ssisa: 0.25, psa: 1.27, gia: 0.52, eas: 0.98, cisa: 1.25, cia: 2.48, smisa: 0.37 } },
+      { n: 'PR-ALL-22-01-2026-investments_survey_ongoing', c: 'Pre-activation', s: 17280, app: 64.7, dep: { ssisa: 14.61, psa: 7.78, gia: 4.14, eas: 2.58, cisa: 12.19, cia: 11.19, smisa: 0.04 } },
+      { n: 'RT-Reactivation_V2', c: 'Retention', s: 12976, app: 3.1, dep: { ssisa: 0.15, psa: 0.62, gia: 0, eas: 0.11, cisa: 0.44, cia: 0.85, smisa: 0.01 } },
+      { n: 'AC-SSISA_v3', c: 'Activation', s: 5730, app: 27.1, dep: { ssisa: 6.63, psa: 3.12, gia: 0.72, eas: 0.77, cisa: 5.48, cia: 4.85, smisa: 0.16 } },
+      { n: 'PR-ALL-30-07-2025-CUR_survey', c: 'Pre-activation', s: 5412, app: 25.4, dep: { ssisa: 0.78, psa: 2.44, gia: 0.44, eas: 2.22, cisa: 0.37, cia: 11.16, smisa: 0 } },
+      { n: 'PR-ALL-07-03-2026-Wealth_Plan_Survey', c: 'Pre-activation', s: 5226, app: 16.9, dep: { ssisa: 4.75, psa: 6.24, gia: 1.42, eas: 2.41, cisa: 4.78, cia: 9.49, smisa: 0.11 } },
+      { n: 'MK-PSA-26-02-2026-PSA_Referral_500Entries', c: 'Marketing - PSA', s: 5083, app: 86.8, dep: { ssisa: 4.86, psa: 19.56, gia: 2.14, eas: 2.97, cisa: 8.5, cia: 13.34, smisa: 0 } },
+      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 4909, app: 19, dep: { ssisa: 4.14, psa: 3.01, gia: 0.2, eas: 0.53, cisa: 3.34, cia: 3.81, smisa: 0.12 } },
+      { n: 'AC-GIA', c: 'Activation', s: 2410, app: 23.8, dep: { ssisa: 2.57, psa: 4.23, gia: 4.07, eas: 1.2, cisa: 4.11, cia: 5.19, smisa: 0.04 } },
+      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 2399, app: 21.8, dep: { ssisa: 0.63, psa: 1.58, gia: 0.29, eas: 0.71, cisa: 1.79, cia: 17.59, smisa: 0 } },
+      { n: 'MK-ALL-27-02-2026-Referral_£50_Incentive', c: 'Marketing - All', s: 2236, app: 56.1, dep: { ssisa: 1.88, psa: 1.52, gia: 1.25, eas: 2.28, cisa: 9.66, cia: 7.69, smisa: 0 } },
+      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 2125, app: 23.1, dep: { ssisa: 0.85, psa: 1.55, gia: 0.33, eas: 0.85, cisa: 1.22, cia: 2.64, smisa: 0.05 } },
+      { n: 'AB-SignUp_Abandonment', c: 'Abandonment', s: 1784, app: 0.5, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0.17, smisa: 0 } },
+      { n: 'AC-CIA-New', c: 'Activation', s: 1676, app: 9.5, dep: { ssisa: 0.48, psa: 1.13, gia: 0, eas: 0.06, cisa: 0.54, cia: 8.89, smisa: 0 } },
+      { n: 'PR-Onboarding_Mar26-PSA500', c: 'Pre-activation', s: 1666, app: 3.9, dep: { ssisa: 0.36, psa: 0.66, gia: 0.06, eas: 0.48, cisa: 1.02, cia: 0.66, smisa: 0.12 } },
+      { n: 'AC-EAS-Existing', c: 'Activation', s: 1551, app: 18.8, dep: { ssisa: 0.97, psa: 2.58, gia: 0.84, eas: 6.58, cisa: 2.71, cia: 5.09, smisa: 0.19 } },
+      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 1390, app: 16.2, dep: { ssisa: 3.81, psa: 4.53, gia: 1.58, eas: 2.81, cisa: 3.96, cia: 6.04, smisa: 0.29 } },
+      { n: 'AC-CISA-Existing', c: 'Activation', s: 1363, app: 12.3, dep: { ssisa: 1.39, psa: 2.49, gia: 0.37, eas: 0.81, cisa: 4.04, cia: 3.37, smisa: 0 } },
+      { n: 'RT-Issue_4_EAS_auto_application', c: 'Retention', s: 1314, app: 14.5, dep: { ssisa: 1.9, psa: 3.2, gia: 0.68, eas: 5.1, cisa: 2.82, cia: 5.18, smisa: 0.3 } },
+      { n: 'AB-Investing_V2', c: 'Abandonment', s: 1303, app: 23.3, dep: { ssisa: 2.61, psa: 3.3, gia: 0.61, eas: 1.61, cisa: 6.91, cia: 5.37, smisa: 0.15 } },
+      { n: 'RT-celebratory_6k_manual_saved', c: 'Retention', s: 1041, app: 9.4, dep: { ssisa: 0.38, psa: 0.86, gia: 0.29, eas: 0.29, cisa: 1.06, cia: 0.77, smisa: 0 } },
+      { n: 'RT-5.25%_14Day_BoostedRate_Expiry', c: 'Retention', s: 983, app: 16.3, dep: { ssisa: 2.24, psa: 2.34, gia: 0.51, eas: 0.92, cisa: 6.21, cia: 6.21, smisa: 0.1 } },
+      { n: 'AC-CIA-Existing', c: 'Activation', s: 931, app: 8.7, dep: { ssisa: 0.64, psa: 1.72, gia: 0.43, eas: 0.86, cisa: 1.4, cia: 2.47, smisa: 0 } },
+      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 795, app: 21, dep: { ssisa: 1.38, psa: 2.26, gia: 0.38, eas: 1.64, cisa: 4.15, cia: 3.77, smisa: 0.38 } },
+      { n: 'AB-SSISA_Transfers_V2', c: 'Abandonment', s: 759, app: 45.3, dep: { ssisa: 10.41, psa: 7.51, gia: 3.95, eas: 2.64, cisa: 8.7, cia: 8.83, smisa: 0.4 } },
+      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 712, app: 19.2, dep: { ssisa: 3.37, psa: 3.37, gia: 0.84, eas: 0.84, cisa: 3.93, cia: 3.65, smisa: 0.14 } },
+      { n: 'GR-Investments_Experienced', c: 'Growth', s: 706, app: 8.6, dep: { ssisa: 0, psa: 1.13, gia: 0, eas: 0.42, cisa: 0, cia: 4.82, smisa: 0 } },
+      { n: 'RT-Referrer_Journey', c: 'Retention', s: 680, app: 27.2, dep: { ssisa: 1.62, psa: 6.03, gia: 0.44, eas: 0.59, cisa: 2.21, cia: 3.82, smisa: 0 } },
+      { n: 'AC-CISA-New', c: 'Activation', s: 671, app: 11.6, dep: { ssisa: 0.45, psa: 1.04, gia: 0.3, eas: 0.3, cisa: 8.2, cia: 0.15, smisa: 0 } },
+      { n: 'AB-Onboarding_Product_Abandonment', c: 'Abandonment', s: 607, app: 3, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'GR-Investments_Beginners', c: 'Growth', s: 550, app: 13.5, dep: { ssisa: 0.55, psa: 5.64, gia: 0, eas: 0.73, cisa: 4, cia: 5.09, smisa: 0 } },
+      { n: 'PR-SSISA_v2', c: 'Pre-activation', s: 535, app: 42.8, dep: { ssisa: 14.77, psa: 7.66, gia: 1.5, eas: 0.75, cisa: 7.29, cia: 4.86, smisa: 0 } },
+      { n: 'RT-celebratory_500_autosaved', c: 'Retention', s: 519, app: 18.7, dep: { ssisa: 3.47, psa: 6.17, gia: 0.96, eas: 1.73, cisa: 1.54, cia: 11.75, smisa: 0 } },
+      { n: 'PR-ALL-24-10-2024-WealthScore_Feedback_Resend', c: 'Pre-activation', s: 460, app: 40.2, dep: { ssisa: 5.87, psa: 6.3, gia: 1.74, eas: 4.57, cisa: 8.91, cia: 15.87, smisa: 0 } },
+      { n: 'RT-PSA_February_Winners_Announcement_2026', c: 'Retention', s: 429, app: 31, dep: { ssisa: 1.4, psa: 8.86, gia: 1.17, eas: 0.23, cisa: 0.7, cia: 2.8, smisa: 0 } },
+      { n: 'AC-EAS-New', c: 'Activation', s: 322, app: 14.3, dep: { ssisa: 0, psa: 1.55, gia: 0.93, eas: 7.14, cisa: 0.62, cia: 0.93, smisa: 0 } },
+      { n: 'PR-GIA_v2', c: 'Pre-activation', s: 294, app: 23.8, dep: { ssisa: 3.06, psa: 3.06, gia: 8.5, eas: 1.7, cisa: 1.36, cia: 1.36, smisa: 0 } },
+      { n: 'MK-ALL-25%_GoalReached', c: 'Marketing - All', s: 292, app: 31.2, dep: { ssisa: 7.88, psa: 9.25, gia: 0.34, eas: 4.45, cisa: 8.22, cia: 13.01, smisa: 0.34 } },
+      { n: 'MK-ALL-Goal_Deleted', c: 'Marketing - All', s: 258, app: 19.8, dep: { ssisa: 3.1, psa: 4.26, gia: 1.94, eas: 4.65, cisa: 6.98, cia: 7.75, smisa: 0.39 } },
+      { n: 'MK-ALL-50%_GoalReached', c: 'Marketing - All', s: 245, app: 28.6, dep: { ssisa: 4.49, psa: 6.94, gia: 1.22, eas: 3.67, cisa: 8.57, cia: 12.65, smisa: 0 } },
+      { n: 'AC-Referee_Journey', c: 'Activation', s: 226, app: 15.5, dep: { ssisa: 0.44, psa: 4.42, gia: 0.44, eas: 0.44, cisa: 2.21, cia: 3.1, smisa: 0 } },
+      { n: 'RT-EAS_14Day_BoostedRate_Expiry', c: 'Retention', s: 223, app: 13.9, dep: { ssisa: 0.9, psa: 0.9, gia: 0.9, eas: 5.38, cisa: 2.24, cia: 1.79, smisa: 0.45 } },
+      { n: 'GR-Investments_Intermediate', c: 'Growth', s: 204, app: 10.8, dep: { ssisa: 0, psa: 4.41, gia: 0, eas: 0.49, cisa: 3.43, cia: 2.45, smisa: 0 } },
+      { n: 'MK-ALL-75%_GoalReached', c: 'Marketing - All', s: 194, app: 29.9, dep: { ssisa: 6.19, psa: 3.61, gia: 1.03, eas: 4.64, cisa: 8.25, cia: 11.86, smisa: 0 } },
+      { n: 'RT-EAS_Loyalty_offer_IAM', c: 'Retention', s: 168, app: 89.9, dep: { ssisa: 1.79, psa: 2.98, gia: 1.19, eas: 11.9, cisa: 5.95, cia: 11.31, smisa: 0 } },
+      { n: 'MK-EAS-Goal_Unopened_LinkedAccount', c: 'Marketing - EAS', s: 92, app: 12, dep: { ssisa: 1.09, psa: 2.17, gia: 1.09, eas: 1.09, cisa: 4.35, cia: 2.17, smisa: 0 } },
+      { n: 'PR-Onboarding', c: 'Pre-activation', s: 88, app: 3.4, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'GR-Investments_New_Actives', c: 'Growth', s: 64, app: 9.4, dep: { ssisa: 0, psa: 7.81, gia: 1.56, eas: 0, cisa: 0, cia: 6.25, smisa: 0 } },
+      { n: 'MK-CISA-Goal_Unopened_LinkedAccount', c: 'Marketing - CB ISA', s: 61, app: 14.8, dep: { ssisa: 1.64, psa: 6.56, gia: 0, eas: 3.28, cisa: 0, cia: 9.84, smisa: 0 } },
+      { n: 'MK-SSISA-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 43, app: 9.3, dep: { ssisa: 0, psa: 0, gia: 2.33, eas: 0, cisa: 0, cia: 4.65, smisa: 0 } },
+      { n: 'MK-CIAS-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 27, app: 18.5, dep: { ssisa: 3.7, psa: 0, gia: 0, eas: 0, cisa: 7.41, cia: 0, smisa: 0 } },
+      { n: 'RT-Referee_Deposit_Success', c: 'Retention', s: 26, app: 23.1, dep: { ssisa: 0, psa: 11.54, gia: 0, eas: 0, cisa: 0, cia: 11.54, smisa: 0 } },
+      { n: 'MK-GIA-Goal_Unopened_LinkedAccount', c: 'Marketing - GIA', s: 26, app: 26.9, dep: { ssisa: 0, psa: 3.85, gia: 0, eas: 0, cisa: 3.85, cia: 0, smisa: 0 } }
     ]
   },
   apr: {
     label: 'April 2026',
     days: 30, elapsed: 30, partial: false,
     comms: [
-      { n: 'MK-MULTI-02-04-2026-SpringDraw_Week1', c: 'Marketing - Multi', s: 743525, app: 3.5, dep: { ssisa: 0.2, psa: 0.5, gia: 0.1, eas: 0.1, cisa: 0.7, cia: 0.8, smisa: 0.3 } },
-      { n: 'MK-ALL-06-04-2026-ISA_Allowance_Reset_Push', c: 'Marketing - All', s: 498254, app: 2.7, dep: { ssisa: 0.1, psa: 0.1, gia: 0.0, eas: 0.1, cisa: 0.3, cia: 0.2, smisa: 0.2 } },
-      { n: 'MK-MULTI-17-04-2026-SpringDraw_Week3', c: 'Marketing - Multi', s: 489303, app: 16.7, dep: { ssisa: 1.0, psa: 1.7, gia: 0.3, eas: 0.6, cisa: 2.8, cia: 3.5, smisa: 0.7 } },
-      { n: 'MK-MULTI-13-04-2026-SpringDraw_Week2', c: 'Marketing - Multi', s: 450829, app: 14.8, dep: { ssisa: 0.9, psa: 1.5, gia: 0.3, eas: 0.5, cisa: 2.1, cia: 3.0, smisa: 0.8 } },
-      { n: 'MK-SISA-08-04-2026-Smart_Cash_ISA_Launch_(Resend)', c: 'Marketing - Smart ISA', s: 444986, app: 18.7, dep: { ssisa: 0.8, psa: 1.3, gia: 0.2, eas: 0.6, cisa: 2.5, cia: 3.0, smisa: 1.1 } },
-      { n: 'MK-MULTI-22-04-2026-SpringDraw_Week4', c: 'Marketing - Multi', s: 439015, app: 15.2, dep: { ssisa: 1.5, psa: 2.2, gia: 0.4, eas: 0.9, cisa: 3.7, cia: 4.4, smisa: 1.0 } },
-      { n: 'MK-MULTI-15-04-2026-Tax_Year_26/27_promo', c: 'Marketing - Multi', s: 313071, app: 19.2, dep: { ssisa: 1.2, psa: 1.0, gia: 0.2, eas: 0.7, cisa: 2.9, cia: 1.9, smisa: 1.1 } },
-      { n: 'MK-ALL-07-04-2026-New_Tax_Year', c: 'Marketing - All', s: 266737, app: 28.8, dep: { ssisa: 1.6, psa: 2.5, gia: 0.4, eas: 1.1, cisa: 4.8, cia: 5.3, smisa: 1.9 } },
-      { n: 'MK-SISA-27-04-2026-Internal_transfer_nudge', c: 'Marketing - Smart ISA', s: 159538, app: 15.2, dep: { ssisa: 1.3, psa: 1.0, gia: 0.3, eas: 0.5, cisa: 5.6, cia: 2.0, smisa: 1.3 } },
-      { n: 'MK-IAM-01-04-2026-SpringDraw_Week1', c: 'Marketing - Other', s: 144880, app: 46.7, dep: { ssisa: 2.4, psa: 4.2, gia: 0.6, eas: 1.8, cisa: 11.7, cia: 9.1, smisa: 1.9 } },
-      { n: 'MK-MULTI-28-04-2026-Tax_Year_26/27_promo_last_chance_v2', c: 'Marketing - Multi', s: 128481, app: 7.9, dep: { ssisa: 0.8, psa: 1.0, gia: 0.2, eas: 0.6, cisa: 2.3, cia: 2.0, smisa: 1.1 } },
-      { n: 'MK-MULTI-22-04-2026-Tax_Year_26/27_promo_expansion', c: 'Marketing - Multi', s: 116153, app: 8.8, dep: { ssisa: 0.0, psa: 1.6, gia: 0.2, eas: 0.1, cisa: 0.1, cia: 4.5, smisa: 0.1 } },
-      { n: 'MK-MULTI-20-04-2026-PSA_Winner_SpringDraw', c: 'Marketing - Multi', s: 67068, app: 11.2, dep: { ssisa: 1.4, psa: 4.0, gia: 0.4, eas: 0.9, cisa: 2.3, cia: 4.4, smisa: 1.1 } },
-      { n: 'MK-SISA-08-04-2026-Smart_Cash_ISA_Launch', c: 'Marketing - Smart ISA', s: 43620, app: 10.6, dep: { ssisa: 0.9, psa: 1.3, gia: 0.3, eas: 0.5, cisa: 1.9, cia: 2.7, smisa: 1.0 } },
-      { n: 'RT-Reactivation_V2', c: 'Retention', s: 36758, app: 2.1, dep: { ssisa: 0.1, psa: 0.2, gia: 0.0, eas: 0.0, cisa: 0.3, cia: 0.4, smisa: 0.0 } },
-      { n: 'PR-ALL-22-01-2026-investments_survey_ongoing', c: 'Pre-activation', s: 11113, app: 61.7, dep: { ssisa: 14.5, psa: 6.1, gia: 3.5, eas: 2.6, cisa: 10.5, cia: 10.3, smisa: 5.1 } },
-      { n: 'RT-PSA_March_Winners_Announcement_2026', c: 'Retention', s: 10909, app: 52.3, dep: { ssisa: 2.5, psa: 10.6, gia: 1.0, eas: 1.5, cisa: 5.4, cia: 6.4, smisa: 2.5 } },
-      { n: 'MK-SISA-07-04-2026-Smart_Cash_ISA_Welcome', c: 'Marketing - Smart ISA', s: 8349, app: 37.1, dep: { ssisa: 3.3, psa: 3.0, gia: 0.8, eas: 2.0, cisa: 2.5, cia: 7.2, smisa: 17.8 } },
-      { n: 'AB-Onboarding_Product_Abandonment', c: 'Abandonment', s: 6829, app: 11.7, dep: { ssisa: 0.0, psa: 0.0, gia: 0.0, eas: 0.0, cisa: 1.3, cia: 0.0, smisa: 0.0 } },
-      { n: 'AC-SSISA_v3', c: 'Activation', s: 5723, app: 29.8, dep: { ssisa: 7.6, psa: 2.3, gia: 0.5, eas: 0.9, cisa: 5.0, cia: 4.0, smisa: 2.8 } },
-      { n: 'PR-MULTI-21-04-2026-Transfer_out_survey', c: 'Pre-activation', s: 5206, app: 5.5, dep: { ssisa: 0.3, psa: 0.5, gia: 0.5, eas: 0.2, cisa: 0.0, cia: 0.9, smisa: 0.2 } },
-      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 4922, app: 25.3, dep: { ssisa: 6.9, psa: 2.5, gia: 1.0, eas: 1.0, cisa: 3.4, cia: 4.8, smisa: 1.5 } },
-      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 4440, app: 25.0, dep: { ssisa: 0.6, psa: 0.7, gia: 0.2, eas: 1.2, cisa: 2.8, cia: 1.8, smisa: 1.7 } },
-      { n: 'PR-SISA-22-04-2026-Onboarding_drop_off_survey', c: 'Pre-activation', s: 4320, app: 79.2, dep: { ssisa: 9.4, psa: 5.9, gia: 1.7, eas: 3.6, cisa: 23.7, cia: 10.4, smisa: 3.8 } },
-      { n: 'PR-ALL-30-07-2025-CUR_survey', c: 'Pre-activation', s: 3094, app: 25.0, dep: { ssisa: 0.9, psa: 1.8, gia: 0.5, eas: 2.2, cisa: 0.2, cia: 9.6, smisa: 2.1 } },
-      { n: 'AC-GIA', c: 'Activation', s: 1911, app: 24.1, dep: { ssisa: 2.5, psa: 1.7, gia: 2.9, eas: 1.5, cisa: 4.3, cia: 4.7, smisa: 1.6 } },
-      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 1878, app: 20.8, dep: { ssisa: 1.1, psa: 1.1, gia: 0.3, eas: 1.3, cisa: 2.0, cia: 10.9, smisa: 1.4 } },
-      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 1723, app: 19.9, dep: { ssisa: 1.1, psa: 1.3, gia: 0.6, eas: 1.0, cisa: 2.7, cia: 4.2, smisa: 1.4 } },
-      { n: 'AB-Investing_V2', c: 'Abandonment', s: 1652, app: 27.6, dep: { ssisa: 2.9, psa: 2.8, gia: 0.6, eas: 1.2, cisa: 5.8, cia: 5.5, smisa: 2.6 } },
-      { n: 'PR-Onboarding', c: 'Pre-activation', s: 1348, app: 2.2, dep: { ssisa: 0.1, psa: 0.8, gia: 0.1, eas: 0.1, cisa: 0.4, cia: 0.6, smisa: 0.4 } },
-      { n: 'AB-SSISA_Transfers_V2', c: 'Abandonment', s: 1315, app: 42.0, dep: { ssisa: 10.8, psa: 4.9, gia: 2.7, eas: 3.1, cisa: 6.4, cia: 6.5, smisa: 4.5 } },
-      { n: 'AC-CISA-Existing', c: 'Activation', s: 1212, app: 15.8, dep: { ssisa: 1.9, psa: 2.6, gia: 0.5, eas: 0.5, cisa: 3.1, cia: 3.8, smisa: 1.1 } },
-      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 1108, app: 21.8, dep: { ssisa: 5.1, psa: 2.6, gia: 1.4, eas: 1.4, cisa: 2.5, cia: 5.0, smisa: 1.7 } },
-      { n: 'AC-CIA-New', c: 'Activation', s: 1068, app: 8.1, dep: { ssisa: 0.2, psa: 0.5, gia: 0.0, eas: 0.4, cisa: 0.3, cia: 4.9, smisa: 0.0 } },
-      { n: 'GR-Investments_Beginners', c: 'Growth', s: 1025, app: 11.7, dep: { ssisa: 0.1, psa: 2.4, gia: 0.0, eas: 0.5, cisa: 1.2, cia: 7.4, smisa: 0.0 } },
-      { n: 'RT-5.25%_14Day_BoostedRate_Expiry', c: 'Retention', s: 806, app: 15.5, dep: { ssisa: 2.6, psa: 1.9, gia: 0.9, eas: 1.4, cisa: 4.5, cia: 5.8, smisa: 3.0 } },
-      { n: 'PR-SSISA_v2', c: 'Pre-activation', s: 788, app: 32.1, dep: { ssisa: 10.4, psa: 2.7, gia: 0.3, eas: 1.0, cisa: 2.9, cia: 1.0, smisa: 1.9 } },
-      { n: 'AC-CISA-New', c: 'Activation', s: 719, app: 12.1, dep: { ssisa: 0.7, psa: 0.4, gia: 0.0, eas: 0.8, cisa: 7.4, cia: 0.6, smisa: 0.0 } },
-      { n: 'RT-celebratory_500_autosaved', c: 'Retention', s: 628, app: 16.9, dep: { ssisa: 3.5, psa: 4.5, gia: 2.1, eas: 1.8, cisa: 1.4, cia: 11.6, smisa: 0.8 } },
-      { n: 'GR-Investments_Intermediate', c: 'Growth', s: 552, app: 12.1, dep: { ssisa: 0.0, psa: 0.5, gia: 0.0, eas: 0.2, cisa: 0.5, cia: 6.5, smisa: 0.0 } },
-      { n: 'RT-Referrer_Journey', c: 'Retention', s: 543, app: 27.1, dep: { ssisa: 1.7, psa: 3.5, gia: 0.0, eas: 1.1, cisa: 2.9, cia: 2.2, smisa: 1.5 } },
-      { n: 'PR-ALL-24-10-2024-WealthScore_Feedback_Resend', c: 'Pre-activation', s: 470, app: 44.9, dep: { ssisa: 5.7, psa: 7.4, gia: 1.3, eas: 3.4, cisa: 7.9, cia: 9.1, smisa: 1.9 } },
-      { n: 'AC-CIA-Existing', c: 'Activation', s: 421, app: 9.7, dep: { ssisa: 0.2, psa: 1.7, gia: 0.5, eas: 1.2, cisa: 2.1, cia: 1.7, smisa: 0.0 } },
-      { n: 'PR-GIA_v2', c: 'Pre-activation', s: 343, app: 27.1, dep: { ssisa: 2.3, psa: 2.9, gia: 5.0, eas: 2.3, cisa: 1.2, cia: 0.9, smisa: 1.7 } },
-      { n: 'MK-ALL-25%_GoalReached', c: 'Marketing - All', s: 341, app: 31.1, dep: { ssisa: 5.0, psa: 4.7, gia: 2.3, eas: 4.4, cisa: 6.2, cia: 13.5, smisa: 1.8 } },
-      { n: 'MK-ALL-50%_GoalReached', c: 'Marketing - All', s: 306, app: 38.2, dep: { ssisa: 6.9, psa: 6.5, gia: 2.6, eas: 3.9, cisa: 6.2, cia: 13.7, smisa: 3.3 } },
-      { n: 'RT-Issue_4_EAS_auto_application', c: 'Retention', s: 233, app: 19.7, dep: { ssisa: 1.3, psa: 2.6, gia: 0.9, eas: 4.7, cisa: 4.7, cia: 4.7, smisa: 0.9 } },
-      { n: 'GR-Investments_Experienced', c: 'Growth', s: 226, app: 9.7, dep: { ssisa: 0.0, psa: 0.0, gia: 0.0, eas: 0.9, cisa: 4.0, cia: 0.9, smisa: 0.9 } },
-      { n: 'AB-SignUp_Abandonment', c: 'Abandonment', s: 221, app: 1.4, dep: { ssisa: 0.0, psa: 0.0, gia: 0.0, eas: 0.0, cisa: 0.0, cia: 0.5, smisa: 0.9 } },
-      { n: 'MK-ALL-75%_GoalReached', c: 'Marketing - All', s: 217, app: 30.4, dep: { ssisa: 6.5, psa: 7.4, gia: 1.8, eas: 4.1, cisa: 9.2, cia: 12.9, smisa: 2.3 } },
-      { n: 'AC-Referee_Journey', c: 'Activation', s: 215, app: 22.8, dep: { ssisa: 0.5, psa: 5.6, gia: 0.0, eas: 0.0, cisa: 0.9, cia: 0.5, smisa: 1.9 } },
-      { n: 'MK-EAS-Goal_Unopened_LinkedAccount', c: 'Marketing - EAS', s: 101, app: 11.9, dep: { ssisa: 1.0, psa: 1.0, gia: 0.0, eas: 2.0, cisa: 3.0, cia: 3.0, smisa: 0.0 } },
-      { n: 'MK-SSISA-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 66, app: 7.6, dep: { ssisa: 1.5, psa: 0.0, gia: 0.0, eas: 0.0, cisa: 0.0, cia: 3.0, smisa: 1.5 } },
-      { n: 'AB-CISA_Transfer_v2', c: 'Abandonment', s: 52, app: 26.9, dep: { ssisa: 0.0, psa: 0.0, gia: 0.0, eas: 0.0, cisa: 9.6, cia: 3.8, smisa: 11.5 } },
+      { n: 'MK-MULTI-02-04-2026-SpringDraw_Week1', c: 'Marketing - Multi', s: 743525, app: 3.5, dep: { ssisa: 0.23, psa: 0.47, gia: 0.07, eas: 0.15, cisa: 0.7, cia: 0.79, smisa: 0.27 } },
+      { n: 'MK-ALL-06-04-2026-ISA_Allowance_Reset_Push', c: 'Marketing - All', s: 498254, app: 2.7, dep: { ssisa: 0.09, psa: 0.1, gia: 0.02, eas: 0.06, cisa: 0.3, cia: 0.21, smisa: 0.15 } },
+      { n: 'MK-MULTI-17-04-2026-SpringDraw_Week3', c: 'Marketing - Multi', s: 489303, app: 16.7, dep: { ssisa: 0.97, psa: 1.71, gia: 0.28, eas: 0.64, cisa: 2.81, cia: 3.51, smisa: 0.65 } },
+      { n: 'MK-MULTI-13-04-2026-SpringDraw_Week2', c: 'Marketing - Multi', s: 450829, app: 14.8, dep: { ssisa: 0.88, psa: 1.54, gia: 0.27, eas: 0.53, cisa: 2.12, cia: 3.01, smisa: 0.81 } },
+      { n: 'MK-SISA-08-04-2026-Smart_Cash_ISA_Launch_(Resend)', c: 'Marketing - Smart ISA', s: 444986, app: 18.7, dep: { ssisa: 0.81, psa: 1.34, gia: 0.22, eas: 0.56, cisa: 2.49, cia: 2.97, smisa: 1.05 } },
+      { n: 'MK-MULTI-22-04-2026-SpringDraw_Week4', c: 'Marketing - Multi', s: 439015, app: 15.2, dep: { ssisa: 1.5, psa: 2.17, gia: 0.43, eas: 0.88, cisa: 3.65, cia: 4.45, smisa: 1 } },
+      { n: 'MK-MULTI-15-04-2026-Tax_Year_26/27_promo', c: 'Marketing - Multi', s: 313071, app: 19.2, dep: { ssisa: 1.24, psa: 0.96, gia: 0.24, eas: 0.68, cisa: 2.95, cia: 1.91, smisa: 1.11 } },
+      { n: 'MK-ALL-07-04-2026-New_Tax_Year', c: 'Marketing - All', s: 266737, app: 28.8, dep: { ssisa: 1.63, psa: 2.51, gia: 0.43, eas: 1.1, cisa: 4.8, cia: 5.34, smisa: 1.94 } },
+      { n: 'MK-SISA-27-04-2026-Internal_transfer_nudge', c: 'Marketing - Smart ISA', s: 159538, app: 15.2, dep: { ssisa: 1.29, psa: 1.03, gia: 0.31, eas: 0.48, cisa: 5.6, cia: 2.04, smisa: 1.27 } },
+      { n: 'MK-IAM-01-04-2026-SpringDraw_Week1', c: 'Marketing - Other', s: 144880, app: 46.7, dep: { ssisa: 2.45, psa: 4.22, gia: 0.64, eas: 1.84, cisa: 11.68, cia: 9.06, smisa: 1.93 } },
+      { n: 'MK-MULTI-28-04-2026-Tax_Year_26/27_promo_last_chance_v2', c: 'Marketing - Multi', s: 128481, app: 7.9, dep: { ssisa: 0.76, psa: 0.96, gia: 0.24, eas: 0.57, cisa: 2.27, cia: 2, smisa: 1.07 } },
+      { n: 'MK-MULTI-22-04-2026-Tax_Year_26/27_promo_expansion', c: 'Marketing - Multi', s: 116153, app: 8.8, dep: { ssisa: 0.04, psa: 1.55, gia: 0.22, eas: 0.09, cisa: 0.06, cia: 4.45, smisa: 0.15 } },
+      { n: 'MK-MULTI-20-04-2026-PSA_Winner_SpringDraw', c: 'Marketing - Multi', s: 67068, app: 11.2, dep: { ssisa: 1.36, psa: 4.01, gia: 0.42, eas: 0.86, cisa: 2.27, cia: 4.44, smisa: 1.12 } },
+      { n: 'MK-SISA-08-04-2026-Smart_Cash_ISA_Launch', c: 'Marketing - Smart ISA', s: 43620, app: 10.6, dep: { ssisa: 0.93, psa: 1.28, gia: 0.28, eas: 0.49, cisa: 1.91, cia: 2.72, smisa: 1 } },
+      { n: 'RT-Reactivation_V2', c: 'Retention', s: 36758, app: 2.1, dep: { ssisa: 0.07, psa: 0.22, gia: 0.02, eas: 0.04, cisa: 0.26, cia: 0.38, smisa: 0.05 } },
+      { n: 'PR-ALL-22-01-2026-investments_survey_ongoing', c: 'Pre-activation', s: 11113, app: 61.7, dep: { ssisa: 14.51, psa: 6.06, gia: 3.51, eas: 2.65, cisa: 10.47, cia: 10.29, smisa: 5.09 } },
+      { n: 'RT-PSA_March_Winners_Announcement_2026', c: 'Retention', s: 10909, app: 52.3, dep: { ssisa: 2.55, psa: 10.61, gia: 0.95, eas: 1.49, cisa: 5.35, cia: 6.39, smisa: 2.48 } },
+      { n: 'MK-SISA-07-04-2026-Smart_Cash_ISA_Welcome', c: 'Marketing - Smart ISA', s: 8349, app: 37.1, dep: { ssisa: 3.27, psa: 2.97, gia: 0.8, eas: 2.04, cisa: 2.5, cia: 7.16, smisa: 17.75 } },
+      { n: 'AB-Onboarding_Product_Abandonment', c: 'Abandonment', s: 6829, app: 11.7, dep: { ssisa: 0, psa: 0.01, gia: 0, eas: 0, cisa: 1.32, cia: 0, smisa: 0 } },
+      { n: 'PR-ALL-30-07-2025-CUR_survey', c: 'Pre-activation', s: 6188, app: 25, dep: { ssisa: 0.94, psa: 1.84, gia: 0.55, eas: 2.23, cisa: 0.16, cia: 9.6, smisa: 2.13 } },
+      { n: 'AC-SSISA_v3', c: 'Activation', s: 5723, app: 29.8, dep: { ssisa: 7.62, psa: 2.34, gia: 0.52, eas: 0.87, cisa: 4.96, cia: 3.98, smisa: 2.85 } },
+      { n: 'PR-MULTI-21-04-2026-Transfer_out_survey', c: 'Pre-activation', s: 5206, app: 5.5, dep: { ssisa: 0.31, psa: 0.46, gia: 0.46, eas: 0.19, cisa: 0, cia: 0.88, smisa: 0.15 } },
+      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 4922, app: 25.3, dep: { ssisa: 6.93, psa: 2.54, gia: 1.04, eas: 1.04, cisa: 3.39, cia: 4.79, smisa: 1.5 } },
+      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 4440, app: 25, dep: { ssisa: 0.63, psa: 0.68, gia: 0.2, eas: 1.24, cisa: 2.77, cia: 1.78, smisa: 1.73 } },
+      { n: 'PR-SISA-22-04-2026-Onboarding_drop_off_survey', c: 'Pre-activation', s: 4320, app: 79.2, dep: { ssisa: 9.44, psa: 5.95, gia: 1.71, eas: 3.61, cisa: 23.68, cia: 10.37, smisa: 3.84 } },
+      { n: 'RT-celebratory_6k_manual_saved', c: 'Retention', s: 2120, app: 11.6, dep: { ssisa: 0.57, psa: 1.13, gia: 0.28, eas: 0.33, cisa: 1.7, cia: 1.27, smisa: 0.47 } },
+      { n: 'AC-GIA', c: 'Activation', s: 1911, app: 24.1, dep: { ssisa: 2.51, psa: 1.67, gia: 2.88, eas: 1.52, cisa: 4.29, cia: 4.66, smisa: 1.62 } },
+      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 1878, app: 20.8, dep: { ssisa: 1.12, psa: 1.12, gia: 0.27, eas: 1.33, cisa: 2.02, cia: 10.86, smisa: 1.38 } },
+      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 1742, app: 16.6, dep: { ssisa: 2.93, psa: 2.7, gia: 0.46, eas: 2.24, cisa: 2.76, cia: 4.99, smisa: 2.12 } },
+      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 1723, app: 19.9, dep: { ssisa: 1.1, psa: 1.33, gia: 0.64, eas: 0.99, cisa: 2.73, cia: 4.24, smisa: 1.39 } },
+      { n: 'AB-Investing_V2', c: 'Abandonment', s: 1652, app: 27.6, dep: { ssisa: 2.91, psa: 2.85, gia: 0.61, eas: 1.21, cisa: 5.75, cia: 5.51, smisa: 2.6 } },
+      { n: 'PR-Onboarding', c: 'Pre-activation', s: 1348, app: 2.2, dep: { ssisa: 0.15, psa: 0.82, gia: 0.07, eas: 0.15, cisa: 0.37, cia: 0.59, smisa: 0.45 } },
+      { n: 'AB-SSISA_Transfers_V2', c: 'Abandonment', s: 1315, app: 42, dep: { ssisa: 10.8, psa: 4.94, gia: 2.66, eas: 3.12, cisa: 6.39, cia: 6.54, smisa: 4.49 } },
+      { n: 'AC-CISA-Existing', c: 'Activation', s: 1212, app: 15.8, dep: { ssisa: 1.9, psa: 2.56, gia: 0.5, eas: 0.5, cisa: 3.14, cia: 3.8, smisa: 1.07 } },
+      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 1108, app: 21.8, dep: { ssisa: 5.14, psa: 2.62, gia: 1.44, eas: 1.35, cisa: 2.53, cia: 4.96, smisa: 1.71 } },
+      { n: 'AC-CIA-New', c: 'Activation', s: 1068, app: 8.1, dep: { ssisa: 0.19, psa: 0.47, gia: 0, eas: 0.37, cisa: 0.28, cia: 4.87, smisa: 0 } },
+      { n: 'GR-Investments_Beginners', c: 'Growth', s: 1025, app: 11.7, dep: { ssisa: 0.1, psa: 2.44, gia: 0, eas: 0.49, cisa: 1.17, cia: 7.41, smisa: 0 } },
+      { n: 'RT-5.25%_14Day_BoostedRate_Expiry', c: 'Retention', s: 806, app: 15.5, dep: { ssisa: 2.61, psa: 1.86, gia: 0.87, eas: 1.36, cisa: 4.47, cia: 5.83, smisa: 2.98 } },
+      { n: 'PR-SSISA_v2', c: 'Pre-activation', s: 788, app: 32.1, dep: { ssisa: 10.41, psa: 2.66, gia: 0.25, eas: 1.02, cisa: 2.92, cia: 1.02, smisa: 1.9 } },
+      { n: 'AC-CISA-New', c: 'Activation', s: 719, app: 12.1, dep: { ssisa: 0.7, psa: 0.42, gia: 0, eas: 0.83, cisa: 7.37, cia: 0.56, smisa: 0 } },
+      { n: 'RT-celebratory_500_autosaved', c: 'Retention', s: 628, app: 16.9, dep: { ssisa: 3.5, psa: 4.46, gia: 2.07, eas: 1.75, cisa: 1.43, cia: 11.62, smisa: 0.8 } },
+      { n: 'GR-Investments_Intermediate', c: 'Growth', s: 552, app: 12.1, dep: { ssisa: 0, psa: 0.54, gia: 0, eas: 0.18, cisa: 0.54, cia: 6.52, smisa: 0 } },
+      { n: 'RT-Referrer_Journey', c: 'Retention', s: 543, app: 27.1, dep: { ssisa: 1.66, psa: 3.5, gia: 0, eas: 1.1, cisa: 2.95, cia: 2.21, smisa: 1.47 } },
+      { n: 'PR-ALL-24-10-2024-WealthScore_Feedback_Resend', c: 'Pre-activation', s: 470, app: 44.9, dep: { ssisa: 5.74, psa: 7.45, gia: 1.28, eas: 3.4, cisa: 7.87, cia: 9.15, smisa: 1.91 } },
+      { n: 'AC-CIA-Existing', c: 'Activation', s: 421, app: 9.7, dep: { ssisa: 0.24, psa: 1.66, gia: 0.48, eas: 1.19, cisa: 2.14, cia: 1.66, smisa: 0 } },
+      { n: 'PR-GIA_v2', c: 'Pre-activation', s: 343, app: 27.1, dep: { ssisa: 2.33, psa: 2.92, gia: 4.96, eas: 2.33, cisa: 1.17, cia: 0.87, smisa: 1.75 } },
+      { n: 'MK-ALL-25%_GoalReached', c: 'Marketing - All', s: 341, app: 31.1, dep: { ssisa: 4.99, psa: 4.69, gia: 2.35, eas: 4.4, cisa: 6.16, cia: 13.49, smisa: 1.76 } },
+      { n: 'MK-ALL-50%_GoalReached', c: 'Marketing - All', s: 306, app: 38.2, dep: { ssisa: 6.86, psa: 6.54, gia: 2.61, eas: 3.92, cisa: 6.21, cia: 13.73, smisa: 3.27 } },
+      { n: 'MK-ALL-Goal_Deleted', c: 'Marketing - All', s: 279, app: 12.9, dep: { ssisa: 2.51, psa: 3.23, gia: 0, eas: 1.79, cisa: 3.58, cia: 5.73, smisa: 1.43 } },
+      { n: 'RT-Issue_4_EAS_auto_application', c: 'Retention', s: 233, app: 19.7, dep: { ssisa: 1.29, psa: 2.58, gia: 0.86, eas: 4.72, cisa: 4.72, cia: 4.72, smisa: 0.86 } },
+      { n: 'GR-Investments_Experienced', c: 'Growth', s: 226, app: 9.7, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0.88, cisa: 3.98, cia: 0.88, smisa: 0.88 } },
+      { n: 'AB-SignUp_Abandonment', c: 'Abandonment', s: 221, app: 1.4, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0.45, smisa: 0.9 } },
+      { n: 'MK-ALL-75%_GoalReached', c: 'Marketing - All', s: 217, app: 30.4, dep: { ssisa: 6.45, psa: 7.37, gia: 1.84, eas: 4.15, cisa: 9.22, cia: 12.9, smisa: 2.3 } },
+      { n: 'AC-Referee_Journey', c: 'Activation', s: 215, app: 22.8, dep: { ssisa: 0.47, psa: 5.58, gia: 0, eas: 0, cisa: 0.93, cia: 0.47, smisa: 1.86 } },
+      { n: 'MK-EAS-Goal_Unopened_LinkedAccount', c: 'Marketing - EAS', s: 101, app: 11.9, dep: { ssisa: 0.99, psa: 0.99, gia: 0, eas: 1.98, cisa: 2.97, cia: 2.97, smisa: 0 } },
+      { n: 'MK-SSISA-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 66, app: 7.6, dep: { ssisa: 1.52, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 3.03, smisa: 1.52 } },
+      { n: 'AB-CISA_Transfer_v2', c: 'Abandonment', s: 52, app: 26.9, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 9.62, cia: 3.85, smisa: 11.54 } },
+      { n: 'MK-CISA-Goal_Unopened_LinkedAccount', c: 'Marketing - CB ISA', s: 44, app: 15.9, dep: { ssisa: 2.27, psa: 0, gia: 0, eas: 2.27, cisa: 4.55, cia: 4.55, smisa: 2.27 } },
+      { n: 'MK-GIA-Goal_Unopened_LinkedAccount', c: 'Marketing - GIA', s: 38, app: 18.4, dep: { ssisa: 10.53, psa: 2.63, gia: 0, eas: 2.63, cisa: 0, cia: 5.26, smisa: 5.26 } },
+      { n: 'MK-CIAS-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 29, app: 0, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'RT-Referee_Deposit_Success', c: 'Retention', s: 25, app: 36, dep: { ssisa: 0, psa: 12, gia: 0, eas: 4, cisa: 4, cia: 0, smisa: 4 } },
+      { n: 'RT-EAS_in-app_loyalty_offer_promo_applied', c: 'Retention', s: 20, app: 15, dep: { ssisa: 5, psa: 0, gia: 0, eas: 10, cisa: 5, cia: 5, smisa: 0 } }
     ]
   },
   may: {
     label: 'May 2026',
     days: 31, elapsed: 31, partial: false,
     comms: [
-      { n: 'MK-MULTI-21-05-2026-SpringDraw_Week8', c: 'Marketing - Multi', s: 719081, app: 6.3, dep: { ssisa: 0.6, psa: 0.8, gia: 0.2, eas: 0.3, cisa: 1.2, cia: 1.6, smisa: 0.3 } },
-      { n: 'MK-MULTI-27-05-2026-SpringDraw_Week9', c: 'Marketing - Multi', s: 700117, app: 5.6, dep: { ssisa: 0.7, psa: 0.8, gia: 0.2, eas: 0.3, cisa: 1.1, cia: 1.6, smisa: 0.3 } },
-      { n: 'MK-MULTI-07-05-2026-SpringDraw_Week6', c: 'Marketing - Multi', s: 261001, app: 12.1, dep: { ssisa: 0.8, psa: 1.3, gia: 0.2, eas: 0.5, cisa: 1.5, cia: 2.5, smisa: 0.6 } },
-      { n: 'MK-MULTI-13-05-2026-Monthly_Interest_update', c: 'Marketing - Multi', s: 168747, app: 10.9, dep: { ssisa: 1.0, psa: 1.6, gia: 0.3, eas: 0.6, cisa: 1.7, cia: 3.2, smisa: 1.1 } },
-      { n: 'MK-MULTI-15-05-2026-SpringDraw_Week7', c: 'Marketing - Multi', s: 132231, app: 14.3, dep: { ssisa: 1.2, psa: 1.8, gia: 0.3, eas: 0.6, cisa: 2.1, cia: 3.4, smisa: 0.7 } },
-      { n: 'MK-MULTI-15-05-2026-SpringDraw_Week7_Experiment', c: 'Marketing - Multi', s: 76984, app: 15.8, dep: { ssisa: 1.1, psa: 1.6, gia: 0.4, eas: 0.6, cisa: 2.3, cia: 3.5, smisa: 0.7 } },
-      { n: 'MK-MULTI-07-05-2026-SpringDraw_Week6_Experiment', c: 'Marketing - Multi', s: 50988, app: 17.1, dep: { ssisa: 1.2, psa: 1.6, gia: 0.4, eas: 0.6, cisa: 2.2, cia: 3.2, smisa: 0.8 } },
-      { n: 'RT-Reactivation_V2', c: 'Retention', s: 21955, app: 2.5, dep: { ssisa: 0.1, psa: 0.4, gia: 0.1, eas: 0.0, cisa: 0.2, cia: 0.6, smisa: 0.1 } },
-      { n: 'RT-PSA_April_Winners_Announcement_2026', c: 'Retention', s: 7514, app: 46.8, dep: { ssisa: 1.8, psa: 11.5, gia: 1.0, eas: 1.0, cisa: 1.9, cia: 5.4, smisa: 0.6 } },
-      { n: 'PR-ALL-22-01-2026-investments_survey_ongoing', c: 'Pre-activation', s: 6238, app: 60.5, dep: { ssisa: 14.5, psa: 4.2, gia: 3.7, eas: 2.3, cisa: 8.0, cia: 9.3, smisa: 3.6 } },
-      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 4185, app: 15.4, dep: { ssisa: 0.5, psa: 0.4, gia: 0.2, eas: 0.5, cisa: 0.6, cia: 4.7, smisa: 0.3 } },
-      { n: 'MK-SISA-07-04-2026-Smart_Cash_ISA_Welcome', c: 'Marketing - Smart ISA', s: 3517, app: 36.3, dep: { ssisa: 3.4, psa: 2.6, gia: 0.8, eas: 1.6, cisa: 1.6, cia: 5.2, smisa: 16.8 } },
-      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 3262, app: 25.2, dep: { ssisa: 8.8, psa: 2.2, gia: 1.0, eas: 1.3, cisa: 2.6, cia: 3.3, smisa: 1.5 } },
-      { n: 'PR-ALL-30-07-2025-CUR_survey', c: 'Pre-activation', s: 2960, app: 26.7, dep: { ssisa: 2.7, psa: 2.1, gia: 0.8, eas: 3.4, cisa: 0.1, cia: 10.6, smisa: 4.4 } },
-      { n: 'MK-INVS-20-05-2026-0%_Fees_Promotion', c: 'Marketing - Investments', s: 2806, app: 9.8, dep: { ssisa: 0.2, psa: 0.7, gia: 0.2, eas: 0.4, cisa: 2.3, cia: 1.3, smisa: 0.8 } },
-      { n: 'RT-celebratory_6k_manual_saved', c: 'Retention', s: 2707, app: 12.9, dep: { ssisa: 0.6, psa: 1.1, gia: 0.3, eas: 0.3, cisa: 1.2, cia: 1.3, smisa: 0.2 } },
-      { n: 'RT-EAS_14Day_BoostedRate_Expiry', c: 'Retention', s: 1795, app: 15.6, dep: { ssisa: 0.1, psa: 0.5, gia: 0.4, eas: 1.1, cisa: 0.1, cia: 0.3, smisa: 0.0 } },
-      { n: 'PR-Onboarding', c: 'Pre-activation', s: 1628, app: 2.1, dep: { ssisa: 0.3, psa: 0.6, gia: 0.1, eas: 0.0, cisa: 0.4, cia: 0.2, smisa: 0.2 } },
-      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 1423, app: 24.3, dep: { ssisa: 0.9, psa: 1.0, gia: 0.5, eas: 1.6, cisa: 0.7, cia: 2.2, smisa: 0.9 } },
-      { n: 'AC-GIA', c: 'Activation', s: 1319, app: 28.7, dep: { ssisa: 4.1, psa: 2.7, gia: 3.8, eas: 1.9, cisa: 2.6, cia: 5.2, smisa: 1.6 } },
-      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 1217, app: 16.8, dep: { ssisa: 0.4, psa: 1.1, gia: 0.2, eas: 0.7, cisa: 1.0, cia: 10.0, smisa: 0.7 } },
-      { n: 'AB-Onboarding_Product_Abandonment', c: 'Abandonment', s: 1177, app: 2.8, dep: { ssisa: 0.0, psa: 0.0, gia: 0.0, eas: 0.0, cisa: 0.0, cia: 0.0, smisa: 0.0 } },
-      { n: 'GR-Investments_Beginners', c: 'Growth', s: 1139, app: 8.2, dep: { ssisa: 0.0, psa: 3.2, gia: 0.0, eas: 0.7, cisa: 1.0, cia: 1.7, smisa: 0.6 } },
-      { n: 'AB-Investing_V2', c: 'Abandonment', s: 1138, app: 27.4, dep: { ssisa: 3.7, psa: 2.5, gia: 0.8, eas: 2.4, cisa: 5.3, cia: 5.1, smisa: 2.2 } },
-      { n: 'AB-SSISA_Transfers_V2', c: 'Abandonment', s: 1072, app: 44.8, dep: { ssisa: 10.8, psa: 4.2, gia: 3.4, eas: 1.8, cisa: 3.9, cia: 6.1, smisa: 3.0 } },
-      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 1016, app: 21.3, dep: { ssisa: 6.5, psa: 2.0, gia: 1.3, eas: 0.7, cisa: 1.5, cia: 3.1, smisa: 0.9 } },
-      { n: 'PR-SSISA_v2', c: 'Pre-activation', s: 882, app: 32.5, dep: { ssisa: 9.6, psa: 1.7, gia: 1.2, eas: 1.2, cisa: 1.5, cia: 1.5, smisa: 4.3 } },
-      { n: 'AC-CIA-New', c: 'Activation', s: 840, app: 7.3, dep: { ssisa: 0.4, psa: 0.6, gia: 0.0, eas: 0.2, cisa: 0.0, cia: 4.6, smisa: 0.2 } },
-      { n: 'GR-Investments_Experienced', c: 'Growth', s: 813, app: 11.3, dep: { ssisa: 0.0, psa: 1.0, gia: 0.1, eas: 0.1, cisa: 0.2, cia: 5.0, smisa: 0.4 } },
-      { n: 'AC-CISA-Existing', c: 'Activation', s: 734, app: 20.6, dep: { ssisa: 1.2, psa: 2.7, gia: 0.7, eas: 1.2, cisa: 1.0, cia: 3.5, smisa: 2.0 } },
-      { n: 'RT-celebratory_500_autosaved', c: 'Retention', s: 678, app: 18.6, dep: { ssisa: 3.4, psa: 4.0, gia: 1.3, eas: 1.9, cisa: 2.4, cia: 14.3, smisa: 0.3 } },
-      { n: 'GR-Investments_Intermediate', c: 'Growth', s: 521, app: 7.3, dep: { ssisa: 0.0, psa: 2.1, gia: 0.0, eas: 0.4, cisa: 1.3, cia: 2.7, smisa: 0.6 } },
-      { n: 'AC-CISA-New', c: 'Activation', s: 469, app: 10.9, dep: { ssisa: 0.4, psa: 0.9, gia: 0.0, eas: 0.4, cisa: 6.2, cia: 0.2, smisa: 1.7 } },
-      { n: 'PR-ALL-24-10-2024-WealthScore_Feedback_Resend', c: 'Pre-activation', s: 453, app: 38.4, dep: { ssisa: 7.1, psa: 6.0, gia: 2.4, eas: 2.9, cisa: 4.0, cia: 9.9, smisa: 3.1 } },
-      { n: 'AC-CIA-Existing', c: 'Activation', s: 323, app: 12.1, dep: { ssisa: 0.9, psa: 1.9, gia: 0.6, eas: 1.9, cisa: 0.9, cia: 4.0, smisa: 0.3 } },
-      { n: 'PR-GIA_v2', c: 'Pre-activation', s: 288, app: 28.1, dep: { ssisa: 5.6, psa: 4.5, gia: 9.4, eas: 2.1, cisa: 0.3, cia: 1.7, smisa: 2.4 } },
-      { n: 'MK-ALL-50%_GoalReached', c: 'Marketing - All', s: 243, app: 31.3, dep: { ssisa: 7.0, psa: 4.9, gia: 1.6, eas: 3.3, cisa: 8.2, cia: 12.3, smisa: 2.1 } },
-      { n: 'MK-ALL-Goal_Deleted', c: 'Marketing - All', s: 235, app: 17.9, dep: { ssisa: 4.3, psa: 4.3, gia: 1.3, eas: 3.4, cisa: 2.6, cia: 8.1, smisa: 2.6 } },
-      { n: 'MK-ALL-75%_GoalReached', c: 'Marketing - All', s: 199, app: 34.2, dep: { ssisa: 5.5, psa: 5.0, gia: 3.0, eas: 2.5, cisa: 5.5, cia: 9.5, smisa: 1.0 } },
-      { n: 'AC-Referee_Journey', c: 'Activation', s: 182, app: 14.3, dep: { ssisa: 0.0, psa: 4.9, gia: 0.0, eas: 0.5, cisa: 0.5, cia: 1.6, smisa: 6.6 } },
-      { n: 'AB-SignUp_Abandonment', c: 'Abandonment', s: 160, app: 0.6, dep: { ssisa: 1.2, psa: 0.0, gia: 0.0, eas: 0.0, cisa: 0.0, cia: 0.0, smisa: 1.2 } },
-      { n: 'MK-EAS-Goal_Unopened_LinkedAccount', c: 'Marketing - EAS', s: 51, app: 15.7, dep: { ssisa: 3.9, psa: 3.9, gia: 0.0, eas: 0.0, cisa: 0.0, cia: 5.9, smisa: 3.9 } },
+      { n: 'MK-MULTI-21-05-2026-SpringDraw_Week8', c: 'Marketing - Multi', s: 719081, app: 6.3, dep: { ssisa: 0.58, psa: 0.81, gia: 0.17, eas: 0.29, cisa: 1.15, cia: 1.59, smisa: 0.31 } },
+      { n: 'MK-MULTI-27-05-2026-SpringDraw_Week9', c: 'Marketing - Multi', s: 700117, app: 5.6, dep: { ssisa: 0.7, psa: 0.82, gia: 0.22, eas: 0.32, cisa: 1.07, cia: 1.58, smisa: 0.3 } },
+      { n: 'MK-MULTI-07-05-2026-SpringDraw_Week6', c: 'Marketing - Multi', s: 261001, app: 12.1, dep: { ssisa: 0.8, psa: 1.28, gia: 0.25, eas: 0.46, cisa: 1.48, cia: 2.46, smisa: 0.61 } },
+      { n: 'MK-MULTI-13-05-2026-Monthly_Interest_update', c: 'Marketing - Multi', s: 168747, app: 10.9, dep: { ssisa: 0.99, psa: 1.56, gia: 0.3, eas: 0.58, cisa: 1.68, cia: 3.2, smisa: 1.11 } },
+      { n: 'MK-MULTI-15-05-2026-SpringDraw_Week7', c: 'Marketing - Multi', s: 132231, app: 14.3, dep: { ssisa: 1.18, psa: 1.79, gia: 0.33, eas: 0.6, cisa: 2.09, cia: 3.38, smisa: 0.69 } },
+      { n: 'MK-MULTI-15-05-2026-SpringDraw_Week7_Experiment', c: 'Marketing - Multi', s: 76984, app: 15.8, dep: { ssisa: 1.1, psa: 1.6, gia: 0.35, eas: 0.63, cisa: 2.27, cia: 3.5, smisa: 0.74 } },
+      { n: 'MK-MULTI-07-05-2026-SpringDraw_Week6_Experiment', c: 'Marketing - Multi', s: 50988, app: 17.1, dep: { ssisa: 1.24, psa: 1.63, gia: 0.38, eas: 0.62, cisa: 2.16, cia: 3.18, smisa: 0.76 } },
+      { n: 'MK-MULTI-29-04-2026-SpringDraw_Week5', c: 'Marketing - Multi', s: 36236, app: 61.7, dep: { ssisa: 3.49, psa: 5.06, gia: 1.09, eas: 2.57, cisa: 10.63, cia: 12.34, smisa: 1.98 } },
+      { n: 'RT-Reactivation_V2', c: 'Retention', s: 21955, app: 2.5, dep: { ssisa: 0.08, psa: 0.35, gia: 0.05, eas: 0.04, cisa: 0.2, cia: 0.58, smisa: 0.06 } },
+      { n: 'RT-5.25%_14Day_BoostedRate_Expiry', c: 'Retention', s: 16976, app: 16.8, dep: { ssisa: 0.65, psa: 0.39, gia: 0.13, eas: 0.14, cisa: 4.23, cia: 0.48, smisa: 0.61 } },
+      { n: 'RT-PSA_April_Winners_Announcement_2026', c: 'Retention', s: 7514, app: 46.8, dep: { ssisa: 1.77, psa: 11.49, gia: 0.97, eas: 1.04, cisa: 1.86, cia: 5.36, smisa: 0.57 } },
+      { n: 'PR-ALL-22-01-2026-investments_survey_ongoing', c: 'Pre-activation', s: 6238, app: 60.5, dep: { ssisa: 14.51, psa: 4.23, gia: 3.74, eas: 2.26, cisa: 7.98, cia: 9.33, smisa: 3.62 } },
+      { n: 'PR-ALL-30-07-2025-CUR_survey', c: 'Pre-activation', s: 5920, app: 26.7, dep: { ssisa: 2.7, psa: 2.09, gia: 0.81, eas: 3.38, cisa: 0.1, cia: 10.61, smisa: 4.43 } },
+      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 4185, app: 15.4, dep: { ssisa: 0.48, psa: 0.43, gia: 0.17, eas: 0.55, cisa: 0.65, cia: 4.73, smisa: 0.31 } },
+      { n: 'AC-SSISA_v3', c: 'Activation', s: 3567, app: 33.4, dep: { ssisa: 8.92, psa: 1.63, gia: 0.81, eas: 1.21, cisa: 3.59, cia: 3.84, smisa: 2.07 } },
+      { n: 'MK-SISA-07-04-2026-Smart_Cash_ISA_Welcome', c: 'Marketing - Smart ISA', s: 3517, app: 36.3, dep: { ssisa: 3.36, psa: 2.56, gia: 0.77, eas: 1.65, cisa: 1.65, cia: 5.2, smisa: 16.83 } },
+      { n: 'MK-MULTI-22-04-2026-SpringDraw_Week4', c: 'Marketing - Multi', s: 3299, app: 42.3, dep: { ssisa: 3.15, psa: 4.82, gia: 0.79, eas: 2.94, cisa: 13.16, cia: 11.03, smisa: 2.18 } },
+      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 3262, app: 25.2, dep: { ssisa: 8.8, psa: 2.21, gia: 0.98, eas: 1.29, cisa: 2.61, cia: 3.31, smisa: 1.47 } },
+      { n: 'MK-INVS-20-05-2026-0%_Fees_Promotion', c: 'Marketing - Investments', s: 2806, app: 9.8, dep: { ssisa: 0.25, psa: 0.71, gia: 0.18, eas: 0.43, cisa: 2.32, cia: 1.28, smisa: 0.82 } },
+      { n: 'RT-celebratory_6k_manual_saved', c: 'Retention', s: 2707, app: 12.9, dep: { ssisa: 0.55, psa: 1.15, gia: 0.3, eas: 0.33, cisa: 1.22, cia: 1.33, smisa: 0.22 } },
+      { n: 'RT-EAS_14Day_BoostedRate_Expiry', c: 'Retention', s: 1795, app: 15.6, dep: { ssisa: 0.11, psa: 0.5, gia: 0.39, eas: 1.06, cisa: 0.06, cia: 0.33, smisa: 0 } },
+      { n: 'PR-Onboarding', c: 'Pre-activation', s: 1628, app: 2.1, dep: { ssisa: 0.31, psa: 0.55, gia: 0.12, eas: 0, cisa: 0.37, cia: 0.25, smisa: 0.18 } },
+      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 1423, app: 24.3, dep: { ssisa: 0.91, psa: 0.98, gia: 0.49, eas: 1.62, cisa: 0.7, cia: 2.18, smisa: 0.91 } },
+      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 1365, app: 16.8, dep: { ssisa: 3.44, psa: 3.52, gia: 1.03, eas: 2.2, cisa: 2.56, cia: 5.49, smisa: 2.56 } },
+      { n: 'AC-GIA', c: 'Activation', s: 1319, app: 28.7, dep: { ssisa: 4.09, psa: 2.65, gia: 3.79, eas: 1.9, cisa: 2.58, cia: 5.23, smisa: 1.59 } },
+      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 1217, app: 16.8, dep: { ssisa: 0.41, psa: 1.07, gia: 0.16, eas: 0.74, cisa: 0.99, cia: 10.02, smisa: 0.74 } },
+      { n: 'AB-Onboarding_Product_Abandonment', c: 'Abandonment', s: 1177, app: 2.8, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'GR-Investments_Beginners', c: 'Growth', s: 1139, app: 8.2, dep: { ssisa: 0, psa: 3.25, gia: 0, eas: 0.7, cisa: 0.97, cia: 1.67, smisa: 0.61 } },
+      { n: 'AB-Investing_V2', c: 'Abandonment', s: 1138, app: 27.4, dep: { ssisa: 3.69, psa: 2.55, gia: 0.79, eas: 2.37, cisa: 5.27, cia: 5.1, smisa: 2.2 } },
+      { n: 'AB-SSISA_Transfers_V2', c: 'Abandonment', s: 1072, app: 44.8, dep: { ssisa: 10.82, psa: 4.2, gia: 3.36, eas: 1.77, cisa: 3.92, cia: 6.06, smisa: 2.99 } },
+      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 1016, app: 21.3, dep: { ssisa: 6.5, psa: 1.97, gia: 1.28, eas: 0.69, cisa: 1.48, cia: 3.05, smisa: 0.89 } },
+      { n: 'PR-SSISA_v2', c: 'Pre-activation', s: 882, app: 32.5, dep: { ssisa: 9.64, psa: 1.7, gia: 1.25, eas: 1.25, cisa: 1.47, cia: 1.47, smisa: 4.31 } },
+      { n: 'AC-CIA-New', c: 'Activation', s: 840, app: 7.3, dep: { ssisa: 0.36, psa: 0.6, gia: 0, eas: 0.24, cisa: 0, cia: 4.64, smisa: 0.24 } },
+      { n: 'GR-Investments_Experienced', c: 'Growth', s: 813, app: 11.3, dep: { ssisa: 0, psa: 0.98, gia: 0.12, eas: 0.12, cisa: 0.25, cia: 5.04, smisa: 0.37 } },
+      { n: 'AC-CISA-Existing', c: 'Activation', s: 734, app: 20.6, dep: { ssisa: 1.23, psa: 2.72, gia: 0.68, eas: 1.23, cisa: 0.95, cia: 3.54, smisa: 2.04 } },
+      { n: 'RT-celebratory_500_autosaved', c: 'Retention', s: 678, app: 18.6, dep: { ssisa: 3.39, psa: 3.98, gia: 1.33, eas: 1.92, cisa: 2.36, cia: 14.31, smisa: 0.29 } },
+      { n: 'GR-Investments_Intermediate', c: 'Growth', s: 521, app: 7.3, dep: { ssisa: 0, psa: 2.11, gia: 0, eas: 0.38, cisa: 1.34, cia: 2.69, smisa: 0.58 } },
+      { n: 'AC-CISA-New', c: 'Activation', s: 469, app: 10.9, dep: { ssisa: 0.43, psa: 0.85, gia: 0, eas: 0.43, cisa: 6.18, cia: 0.21, smisa: 1.71 } },
+      { n: 'PR-ALL-24-10-2024-WealthScore_Feedback_Resend', c: 'Pre-activation', s: 453, app: 38.4, dep: { ssisa: 7.06, psa: 5.96, gia: 2.43, eas: 2.87, cisa: 3.97, cia: 9.93, smisa: 3.09 } },
+      { n: 'MK-ALL-25%_GoalReached', c: 'Marketing - All', s: 343, app: 28.6, dep: { ssisa: 6.41, psa: 7, gia: 0.58, eas: 2.92, cisa: 5.25, cia: 12.54, smisa: 2.92 } },
+      { n: 'AC-CIA-Existing', c: 'Activation', s: 323, app: 12.1, dep: { ssisa: 0.93, psa: 1.86, gia: 0.62, eas: 1.86, cisa: 0.93, cia: 4.02, smisa: 0.31 } },
+      { n: 'PR-GIA_v2', c: 'Pre-activation', s: 288, app: 28.1, dep: { ssisa: 5.56, psa: 4.51, gia: 9.38, eas: 2.08, cisa: 0.35, cia: 1.74, smisa: 2.43 } },
+      { n: 'MK-ALL-50%_GoalReached', c: 'Marketing - All', s: 243, app: 31.3, dep: { ssisa: 7, psa: 4.94, gia: 1.65, eas: 3.29, cisa: 8.23, cia: 12.35, smisa: 2.06 } },
+      { n: 'MK-ALL-Goal_Deleted', c: 'Marketing - All', s: 235, app: 17.9, dep: { ssisa: 4.26, psa: 4.26, gia: 1.28, eas: 3.4, cisa: 2.55, cia: 8.09, smisa: 2.55 } },
+      { n: 'RT-Referrer_Journey', c: 'Retention', s: 226, app: 23, dep: { ssisa: 1.33, psa: 3.1, gia: 0, eas: 0.44, cisa: 3.1, cia: 4.87, smisa: 0.44 } },
+      { n: 'MK-ALL-75%_GoalReached', c: 'Marketing - All', s: 199, app: 34.2, dep: { ssisa: 5.53, psa: 5.03, gia: 3.02, eas: 2.51, cisa: 5.53, cia: 9.55, smisa: 1.01 } },
+      { n: 'AC-Referee_Journey', c: 'Activation', s: 182, app: 14.3, dep: { ssisa: 0, psa: 4.95, gia: 0, eas: 0.55, cisa: 0.55, cia: 1.65, smisa: 6.59 } },
+      { n: 'AB-SignUp_Abandonment', c: 'Abandonment', s: 160, app: 0.6, dep: { ssisa: 1.25, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 1.25 } },
+      { n: 'MK-EAS-Goal_Unopened_LinkedAccount', c: 'Marketing - EAS', s: 51, app: 15.7, dep: { ssisa: 3.92, psa: 3.92, gia: 0, eas: 0, cisa: 0, cia: 5.88, smisa: 3.92 } },
+      { n: 'MK-MULTI-13-05-2026-Monthly_Interest_update_(missing users)', c: 'Marketing - Multi', s: 48, app: 29.2, dep: { ssisa: 8.33, psa: 0, gia: 4.17, eas: 0, cisa: 0, cia: 2.08, smisa: 12.5 } },
+      { n: 'MK-SSISA-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 45, app: 11.1, dep: { ssisa: 2.22, psa: 2.22, gia: 2.22, eas: 0, cisa: 2.22, cia: 4.44, smisa: 2.22 } },
+      { n: 'MK-INVS-18-05-2026-0%_Fees_Promotion_FINALTEST', c: 'Marketing - Investments', s: 43, app: 27.9, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'MK-INVS-22-05-2026-Deposit_Nudge', c: 'Marketing - Investments', s: 33, app: 6.1, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 3.03, cia: 0, smisa: 0 } },
+      { n: 'MK-CIAS-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 32, app: 15.6, dep: { ssisa: 3.12, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'MK-GIA-Goal_Unopened_LinkedAccount', c: 'Marketing - GIA', s: 25, app: 8, dep: { ssisa: 12, psa: 8, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 4 } }
+    ]
+  },
+  jun: {
+    label: 'June 2026',
+    days: 30, elapsed: 30, partial: false,
+    comms: [
+      { n: 'MK-SISA-10-06-2026-Nimex_service_email', c: 'Marketing - Smart ISA', s: 400089, app: 14.5, dep: { ssisa: 0.69, psa: 0.6, gia: 0.15, eas: 0.36, cisa: 1.49, cia: 1.54, smisa: 7.82 } },
+      { n: 'MK-MULTI-02-06-2026-SpringDraw_Closed', c: 'Marketing - Multi', s: 355135, app: 14.5, dep: { ssisa: 1.05, psa: 1.34, gia: 0.32, eas: 0.57, cisa: 1.69, cia: 2.95, smisa: 1.36 } },
+      { n: 'MK-SISA-25-06-2026-Post_Nimex_Cross-sell', c: 'Marketing - Smart ISA', s: 146386, app: 0, dep: { ssisa: 0.54, psa: 1.44, gia: 0.18, eas: 0.6, cisa: 1.05, cia: 2.76, smisa: 1.54 } },
+      { n: 'MK-SISA-04-06-2026-Smart_Cash_ISA_Nudge', c: 'Marketing - Smart ISA', s: 114680, app: 4.7, dep: { ssisa: 0.36, psa: 0.31, gia: 0.09, eas: 0.16, cisa: 1.05, cia: 0.85, smisa: 3.63 } },
+      { n: 'PR-SIPP-09-06-2026-Silent Launch Survey', c: 'Pre-activation', s: 55087, app: 12.4, dep: { ssisa: 1.82, psa: 0.9, gia: 0.42, eas: 0.34, cisa: 0.83, cia: 1.83, smisa: 3.67 } },
+      { n: 'MK-SISA-10-06-2026-Nimex_in-app_journey_v2', c: 'Marketing - Smart ISA', s: 38509, app: 45.5, dep: { ssisa: 1.96, psa: 1.71, gia: 0.42, eas: 1.15, cisa: 4.5, cia: 4.47, smisa: 49.19 } },
+      { n: 'RT-Reactivation_V2', c: 'Retention', s: 37637, app: 1.5, dep: { ssisa: 0.04, psa: 0.19, gia: 0.02, eas: 0.01, cisa: 0.13, cia: 0.33, smisa: 0.05 } },
+      { n: 'MK-SISA-07-04-2026-Smart_Cash_ISA_Welcome', c: 'Marketing - Smart ISA', s: 17802, app: 24, dep: { ssisa: 1.95, psa: 1.62, gia: 0.37, eas: 0.84, cisa: 0.38, cia: 3.81, smisa: 16.48 } },
+      { n: 'MK-SISA-26-06-2026-Nimex_in-app_journey_v3', c: 'Marketing - Smart ISA', s: 13280, app: 0, dep: { ssisa: 3.65, psa: 3.06, gia: 0.72, eas: 1.81, cisa: 12.76, cia: 7.39, smisa: 37.49 } },
+      { n: 'PR-Wealth-15-06-2026-Wealth_Beta_Invitation', c: 'Pre-activation', s: 10090, app: 13, dep: { ssisa: 1.92, psa: 1.96, gia: 0.67, eas: 1.13, cisa: 0.14, cia: 5.13, smisa: 2.18 } },
+      { n: 'RT-PSA_May_Winners_Announcement_2026', c: 'Retention', s: 7350, app: 39.9, dep: { ssisa: 1.8, psa: 10.35, gia: 0.76, eas: 1.12, cisa: 1.02, cia: 5.47, smisa: 5.39 } },
+      { n: 'AB-Onboarding_Product_Abandonment', c: 'Abandonment', s: 6340, app: 6.5, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0.36, cia: 0, smisa: 0.05 } },
+      { n: 'PR-ALL-30-07-2025-CUR_survey', c: 'Pre-activation', s: 6300, app: 21.5, dep: { ssisa: 2.29, psa: 1.84, gia: 0.89, eas: 2.98, cisa: 0, cia: 10.25, smisa: 4.54 } },
+      { n: 'PR-ALL-22-01-2026-investments_survey_ongoing', c: 'Pre-activation', s: 5239, app: 49.6, dep: { ssisa: 13.13, psa: 3.8, gia: 3.34, eas: 2.77, cisa: 3.72, cia: 8.36, smisa: 11.28 } },
+      { n: 'MK-SISA-25-06-2026-Nimex_5k_promo_launch_comms(re-send)', c: 'Marketing - Smart ISA', s: 5019, app: 0, dep: { ssisa: 9.4, psa: 2.65, gia: 3.45, eas: 1.1, cisa: 1.06, cia: 4.62, smisa: 2.57 } },
+      { n: 'RT-CIA_4.76%_14Day_BoostedRate_Expiry', c: 'Retention', s: 3770, app: 4.5, dep: { ssisa: 0.53, psa: 0.56, gia: 0.11, eas: 0.45, cisa: 0.34, cia: 3.1, smisa: 0.69 } },
+      { n: 'AC-SSISA_v3', c: 'Activation', s: 3359, app: 23.3, dep: { ssisa: 7.32, psa: 1.4, gia: 0.33, eas: 1.07, cisa: 2.08, cia: 3.27, smisa: 6.37 } },
+      { n: 'MK-INVS-20-05-2026-0%_Fees_Promotion', c: 'Marketing - Investments', s: 3272, app: 7.3, dep: { ssisa: 0.09, psa: 0.58, gia: 0.21, eas: 0.24, cisa: 1.04, cia: 1.28, smisa: 3.24 } },
+      { n: 'RT-SSISA_Balance_Build', c: 'Retention', s: 3215, app: 17.5, dep: { ssisa: 6.44, psa: 1.31, gia: 0.75, eas: 0.62, cisa: 1.37, cia: 2.61, smisa: 4.04 } },
+      { n: 'RT-5.25%_14Day_BoostedRate_Expiry', c: 'Retention', s: 2211, app: 9.5, dep: { ssisa: 1.36, psa: 1.45, gia: 0.23, eas: 0.5, cisa: 3.08, cia: 2.89, smisa: 3.89 } },
+      { n: 'MK-SISA-24-06-2026-Nimex_5k_promo_launch_comms', c: 'Marketing - Smart ISA', s: 1919, app: 0, dep: { ssisa: 17.51, psa: 4.17, gia: 3.28, eas: 1.98, cisa: 0.73, cia: 9.22, smisa: 8.96 } },
+      { n: 'MK-ALL-Goal_Created', c: 'Marketing - All', s: 1401, app: 11.4, dep: { ssisa: 2.57, psa: 2.86, gia: 0.79, eas: 1.93, cisa: 1.21, cia: 3.14, smisa: 3.21 } },
+      { n: 'RT-celebratory_6k_manual_saved', c: 'Retention', s: 1373, app: 14.6, dep: { ssisa: 0.44, psa: 1.09, gia: 0.22, eas: 0.95, cisa: 1.02, cia: 1.89, smisa: 0.87 } },
+      { n: 'AC-GIA', c: 'Activation', s: 1292, app: 22.8, dep: { ssisa: 3.1, psa: 1.16, gia: 3.87, eas: 1.01, cisa: 1.93, cia: 3.87, smisa: 3.41 } },
+      { n: 'PR-Onboarding', c: 'Pre-activation', s: 1277, app: 2.2, dep: { ssisa: 0.23, psa: 0.23, gia: 0.16, eas: 0.55, cisa: 0, cia: 0.23, smisa: 1.1 } },
+      { n: 'RT-CIA_Withdrawal_Cross-sell_EAS_v2', c: 'Retention', s: 1117, app: 12.4, dep: { ssisa: 0.9, psa: 1.16, gia: 0.09, eas: 1.07, cisa: 0.81, cia: 8.42, smisa: 2.86 } },
+      { n: 'AB-SSISA_Transfers_V2', c: 'Abandonment', s: 966, app: 30.8, dep: { ssisa: 9.01, psa: 2.8, gia: 3.21, eas: 1.86, cisa: 2.48, cia: 5.9, smisa: 6.83 } },
+      { n: 'GR-Investments_Beginners', c: 'Growth', s: 919, app: 7.3, dep: { ssisa: 0, psa: 2.94, gia: 0, eas: 1.31, cisa: 0.76, cia: 2.18, smisa: 1.31 } },
+      { n: 'GR-Maxed_Out_ISA_Allowance_v2', c: 'Growth', s: 912, app: 19.7, dep: { ssisa: 0.77, psa: 0.88, gia: 0.44, eas: 1.21, cisa: 0.22, cia: 2.96, smisa: 4.5 } },
+      { n: 'RT-Investments_Survey_1M', c: 'Retention', s: 857, app: 16.2, dep: { ssisa: 3.85, psa: 0.93, gia: 1.4, eas: 0.7, cisa: 1.28, cia: 2.92, smisa: 3.85 } },
+      { n: 'RT-celebratory_500_autosaved', c: 'Retention', s: 842, app: 18.9, dep: { ssisa: 2.61, psa: 5.7, gia: 1.78, eas: 1.66, cisa: 1.43, cia: 13.66, smisa: 0.24 } },
+      { n: 'PR-SSISA_v2', c: 'Pre-activation', s: 832, app: 25, dep: { ssisa: 9.98, psa: 1.56, gia: 0.72, eas: 1.08, cisa: 0.12, cia: 0.12, smisa: 7.69 } },
+      { n: 'AB-Investing_V2', c: 'Abandonment', s: 804, app: 23.1, dep: { ssisa: 1.99, psa: 1.74, gia: 1.12, eas: 1.12, cisa: 2.36, cia: 6.72, smisa: 6.09 } },
+      { n: 'GR-Investments_Experienced', c: 'Growth', s: 785, app: 6.1, dep: { ssisa: 0, psa: 0.13, gia: 0, eas: 0, cisa: 0.25, cia: 1.27, smisa: 1.4 } },
+      { n: 'RT-EAS_14Day_BoostedRate_Expiry', c: 'Retention', s: 701, app: 9.4, dep: { ssisa: 1, psa: 2.14, gia: 0.29, eas: 2.71, cisa: 1.57, cia: 4.71, smisa: 3 } },
+      { n: 'PR-Wealth-24-06-2026-Wealth_Beta_Reminder', c: 'Pre-activation', s: 670, app: 0, dep: { ssisa: 12.54, psa: 8.96, gia: 5.37, eas: 3.88, cisa: 1.19, cia: 17.61, smisa: 10.15 } },
+      { n: 'AC-CIA-New', c: 'Activation', s: 626, app: 6.9, dep: { ssisa: 0.32, psa: 0.96, gia: 0, eas: 0.8, cisa: 0.32, cia: 4.15, smisa: 0.64 } },
+      { n: 'PR-Pre-Product_Onboarding', c: 'Pre-activation', s: 536, app: 6.5, dep: { ssisa: 0.37, psa: 1.31, gia: 0.56, eas: 0.93, cisa: 0, cia: 0, smisa: 9.7 } },
+      { n: 'PR-ALL-24-10-2024-WealthScore_Feedback_Resend', c: 'Pre-activation', s: 436, app: 29.8, dep: { ssisa: 2.75, psa: 3.44, gia: 1.83, eas: 4.36, cisa: 3.9, cia: 10.32, smisa: 11.47 } },
+      { n: 'GR-Investments_Intermediate', c: 'Growth', s: 424, app: 3.8, dep: { ssisa: 0, psa: 2.59, gia: 0, eas: 1.18, cisa: 1.42, cia: 1.65, smisa: 1.42 } },
+      { n: 'AC-CIA-Existing', c: 'Activation', s: 404, app: 9.2, dep: { ssisa: 1.73, psa: 2.48, gia: 0.5, eas: 1.73, cisa: 1.73, cia: 3.71, smisa: 2.97 } },
+      { n: 'PR-GIA_v2', c: 'Pre-activation', s: 348, app: 21, dep: { ssisa: 1.44, psa: 3.45, gia: 6.32, eas: 3.16, cisa: 0, cia: 0, smisa: 2.01 } },
+      { n: 'MK-ALL-Goal_Deleted', c: 'Marketing - All', s: 288, app: 18.8, dep: { ssisa: 3.82, psa: 2.78, gia: 0.69, eas: 3.47, cisa: 1.39, cia: 6.94, smisa: 4.86 } },
+      { n: 'AC-Referee_Journey', c: 'Activation', s: 286, app: 15.4, dep: { ssisa: 0.7, psa: 5.24, gia: 0.35, eas: 5.59, cisa: 0, cia: 1.4, smisa: 3.85 } },
+      { n: 'MK-ALL-25%_GoalReached', c: 'Marketing - All', s: 275, app: 18.9, dep: { ssisa: 5.82, psa: 7.64, gia: 0.73, eas: 2.91, cisa: 2.18, cia: 13.09, smisa: 3.27 } },
+      { n: 'RT-Referrer_Journey', c: 'Retention', s: 269, app: 17.5, dep: { ssisa: 2.6, psa: 2.23, gia: 0.74, eas: 1.86, cisa: 1.49, cia: 2.6, smisa: 4.09 } },
+      { n: 'MK-ALL-50%_GoalReached', c: 'Marketing - All', s: 235, app: 23, dep: { ssisa: 6.81, psa: 6.81, gia: 3.4, eas: 3.83, cisa: 3.4, cia: 14.89, smisa: 4.26 } },
+      { n: 'PR-Wealth-26-06-2026-Advice_Research', c: 'Pre-activation', s: 174, app: 0, dep: { ssisa: 3.45, psa: 3.45, gia: 0, eas: 0, cisa: 1.15, cia: 4.6, smisa: 6.9 } },
+      { n: 'AC-CISA-Existing', c: 'Activation', s: 160, app: 17.5, dep: { ssisa: 1.88, psa: 1.25, gia: 1.25, eas: 0.62, cisa: 1.88, cia: 1.88, smisa: 1.25 } },
+      { n: 'MK-ALL-75%_GoalReached', c: 'Marketing - All', s: 146, app: 24, dep: { ssisa: 6.85, psa: 8.22, gia: 2.74, eas: 3.42, cisa: 2.05, cia: 15.07, smisa: 6.85 } },
+      { n: 'AB-CISA_Transfer_v2', c: 'Abandonment', s: 139, app: 25.2, dep: { ssisa: 1.44, psa: 1.44, gia: 0, eas: 2.16, cisa: 0, cia: 2.88, smisa: 22.3 } },
+      { n: 'AC-CISA-New', c: 'Activation', s: 133, app: 9.8, dep: { ssisa: 1.5, psa: 2.26, gia: 0, eas: 1.5, cisa: 3.76, cia: 1.5, smisa: 1.5 } },
+      { n: 'MK-INVS-22-05-2026-Deposit_Nudge', c: 'Marketing - Investments', s: 120, app: 3.3, dep: { ssisa: 0, psa: 1.67, gia: 0.83, eas: 0, cisa: 1.67, cia: 1.67, smisa: 3.33 } },
+      { n: 'AB-SignUp_Abandonment', c: 'Abandonment', s: 64, app: 1.6, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'MK-SSISA-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 52, app: 5.8, dep: { ssisa: 0, psa: 9.62, gia: 0, eas: 3.85, cisa: 0, cia: 0, smisa: 1.92 } },
+      { n: 'MK-EAS-Goal_Unopened_LinkedAccount', c: 'Marketing - EAS', s: 47, app: 10.6, dep: { ssisa: 0, psa: 0, gia: 0, eas: 0, cisa: 2.13, cia: 4.26, smisa: 2.13 } },
+      { n: 'MK-CIAS-Goal_Unopened_LinkedAccount', c: 'Marketing - Other', s: 34, app: 0, dep: { ssisa: 0, psa: 0, gia: 0, eas: 2.94, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'MK-GIA-Goal_Unopened_LinkedAccount', c: 'Marketing - GIA', s: 33, app: 12.1, dep: { ssisa: 6.06, psa: 0, gia: 0, eas: 6.06, cisa: 0, cia: 0, smisa: 0 } },
+      { n: 'MK-CISA-Goal_Unopened_LinkedAccount', c: 'Marketing - CB ISA', s: 22, app: 9.1, dep: { ssisa: 4.55, psa: 0, gia: 0, eas: 9.09, cisa: 0, cia: 0, smisa: 0 } }
     ]
   }
 };
@@ -1173,11 +1383,11 @@ function sendsByProductTarget(month) {
 // STATE
 // ───────────────────────────────────────────────────────────
 
-let activeMonth = 'may';
+let activeMonth = 'jun';
 let activeTab = 'summary';
 let commFilter = 'all';
-const MONTHS = ['jan','feb','mar','apr','may'];
-const MONTH_SHORT = { jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr', may: 'May' };
+const MONTHS = ['jan','feb','mar','apr','may','jun'];
+const MONTH_SHORT = { jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr', may: 'May', jun: 'Jun' };
 
 function priorMonthKey(m) {
   const i = MONTHS.indexOf(m);
@@ -1316,7 +1526,7 @@ function renderTrajectoryCharts() {
   destroyChart('sends');
   destroyChart('depRate');
 
-  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026',''));
+  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026','').replace(' (to 28 May)',' MTD'));
   const sendData = MONTHS.map(m => totalSends(DATA[m]));
   const rateData = MONTHS.map(m => weightedAvgDepRate(DATA[m]));
 
@@ -1372,7 +1582,7 @@ function renderLifecycleActivity() {
   destroyChart('lifecycleActivity');
 
   const LIFECYCLES = ['SO','RT','AC','PR','GR','AB'];
-  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026',''));
+  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026','').replace(' (to 28 May)',' MTD'));
   const datasets = LIFECYCLES.map(l => ({
     label: lifecycleName(l),
     data: MONTHS.map(m => (sendsByLifecycle(DATA[m])[l] || 0)),
@@ -1432,7 +1642,7 @@ function renderCommsTable() {
 
 function renderProductTrend() {
   destroyChart('productTrend');
-  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026',''));
+  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026','').replace(' (to 28 May)',' MTD'));
 
   const datasets = PRODUCTS.map(p => ({
     label: PRODUCT_LABEL[p],
@@ -1461,7 +1671,7 @@ function renderProductTrend() {
 
 function renderLifecycleTrend() {
   destroyChart('lifecycleTrend');
-  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026',''));
+  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026','').replace(' (to 28 May)',' MTD'));
   // Surveys (PR) excluded — they're not a lifecycle, and their self-selected audiences
   // distort the lifecycle comparison. Surveys remain visible in the comms table.
   const LIFECYCLES = ['SO','RT','AC','GR','AB'];
@@ -1493,7 +1703,7 @@ function renderLifecycleTrend() {
 
 function renderSendTarget() {
   destroyChart('sendTarget');
-  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026',''));
+  const labels = MONTHS.map(m => DATA[m].label.replace(' 2026','').replace(' (to 28 May)',' MTD'));
   const TARGETS = ['multi','psa','cisa','smisa','eas','gia','cia','ssisa'];
 
   const datasets = TARGETS.map(p => ({
